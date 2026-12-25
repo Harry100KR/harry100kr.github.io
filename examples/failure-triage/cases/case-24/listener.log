@@ -1,0 +1,9 @@
+10:09:03.426 I reg: REGISTER sent
+10:09:03.475 I reg: 200 OK expires=3600 date=10:09:02.111
+10:09:05.374 I call: INVITE received, media open audio pt=104 port=40010
+10:09:06.050 W wifi: rssi -77 dBm
+10:09:07.415 I floor: TAKEN by=talker
+10:09:07.485 I audio: first packet received seq=1
+10:09:07.485 I audio: track state=BUFFERING
+10:09:07.549 I audio: track state=PLAYING
+10:09:10.826 I call: ended

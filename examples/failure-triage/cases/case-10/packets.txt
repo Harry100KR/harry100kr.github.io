@@ -1,0 +1,73 @@
+10:35:29.100 #1   out listener > server   REGISTER
+10:35:29.127 #1   in  listener > server   REGISTER
+10:35:29.127 #2   out   server > listener 200 REGISTER date=10:35:29.117
+10:35:29.149 #2   in    server > listener 200 REGISTER date=10:35:29.117
+10:35:29.300 #3   out   talker > server   REGISTER
+10:35:29.330 #3   in    talker > server   REGISTER
+10:35:29.330 #4   out   server > talker   200 REGISTER date=10:35:29.320
+10:35:29.365 #4   in    server > talker   200 REGISTER date=10:35:29.320
+10:35:31.000 #5   out   talker > server   INVITE audio pt=104 port=40010
+10:35:31.024 #5   in    talker > server   INVITE audio pt=104 port=40010
+10:35:31.024 #6   out   server > listener INVITE audio pt=104 port=40010
+10:35:31.044 #6   in    server > listener INVITE audio pt=104 port=40010
+10:35:31.044 #7   out listener > server   200 INVITE
+10:35:31.064 #7   in  listener > server   200 INVITE
+10:35:31.064 #8   out   server > talker   200 INVITE
+10:35:31.095 #8   in    server > talker   200 INVITE
+10:35:33.021 #9   out   talker > server   FLOOR REQUEST
+10:35:34.221 #10  out   talker > server   FLOOR REQUEST
+10:35:34.254 #10  in    talker > server   FLOOR REQUEST
+10:35:34.268 #11  out   server > talker   FLOOR GRANTED
+10:35:34.268 #12  out   server > listener FLOOR TAKEN by=talker
+10:35:34.288 #11  in    server > talker   FLOOR GRANTED
+10:35:34.299 #12  in    server > listener FLOOR TAKEN by=talker
+10:35:34.304 #13  out   talker > server   AUDIO seq=1 pt=104 port=40010
+10:35:34.335 #13  in    talker > server   AUDIO seq=1 pt=104 port=40010
+10:35:34.335 #14  out   server > listener AUDIO seq=1 pt=104 port=40010
+10:35:34.355 #14  in    server > listener AUDIO seq=1 pt=104 port=40010
+10:35:34.364 #15  out   talker > server   AUDIO seq=2 pt=104 port=40010
+10:35:34.395 #15  in    talker > server   AUDIO seq=2 pt=104 port=40010
+10:35:34.395 #16  out   server > listener AUDIO seq=2 pt=104 port=40010
+10:35:34.419 #16  in    server > listener AUDIO seq=2 pt=104 port=40010
+10:35:34.424 #17  out   talker > server   AUDIO seq=3 pt=104 port=40010
+10:35:34.449 #17  in    talker > server   AUDIO seq=3 pt=104 port=40010
+10:35:34.449 #18  out   server > listener AUDIO seq=3 pt=104 port=40010
+10:35:34.482 #18  in    server > listener AUDIO seq=3 pt=104 port=40010
+10:35:34.484 #19  out   talker > server   AUDIO seq=4 pt=104 port=40010
+10:35:34.508 #19  in    talker > server   AUDIO seq=4 pt=104 port=40010
+10:35:34.508 #20  out   server > listener AUDIO seq=4 pt=104 port=40010
+10:35:34.532 #20  in    server > listener AUDIO seq=4 pt=104 port=40010
+10:35:34.544 #21  out   talker > server   AUDIO seq=5 pt=104 port=40010
+10:35:34.575 #21  in    talker > server   AUDIO seq=5 pt=104 port=40010
+10:35:34.575 #22  out   server > listener AUDIO seq=5 pt=104 port=40010
+10:35:34.594 #22  in    server > listener AUDIO seq=5 pt=104 port=40010
+10:35:34.604 #23  out   talker > server   AUDIO seq=6 pt=104 port=40010
+10:35:34.631 #23  in    talker > server   AUDIO seq=6 pt=104 port=40010
+10:35:34.631 #24  out   server > listener AUDIO seq=6 pt=104 port=40010
+10:35:34.657 #24  in    server > listener AUDIO seq=6 pt=104 port=40010
+10:35:34.664 #25  out   talker > server   AUDIO seq=7 pt=104 port=40010
+10:35:34.687 #25  in    talker > server   AUDIO seq=7 pt=104 port=40010
+10:35:34.687 #26  out   server > listener AUDIO seq=7 pt=104 port=40010
+10:35:34.709 #26  in    server > listener AUDIO seq=7 pt=104 port=40010
+10:35:34.724 #27  out   talker > server   AUDIO seq=8 pt=104 port=40010
+10:35:34.747 #27  in    talker > server   AUDIO seq=8 pt=104 port=40010
+10:35:34.747 #28  out   server > listener AUDIO seq=8 pt=104 port=40010
+10:35:34.773 #28  in    server > listener AUDIO seq=8 pt=104 port=40010
+10:35:34.784 #29  out   talker > server   AUDIO seq=9 pt=104 port=40010
+10:35:34.814 #29  in    talker > server   AUDIO seq=9 pt=104 port=40010
+10:35:34.814 #30  out   server > listener AUDIO seq=9 pt=104 port=40010
+10:35:34.840 #30  in    server > listener AUDIO seq=9 pt=104 port=40010
+10:35:34.844 #31  out   talker > server   AUDIO seq=10 pt=104 port=40010
+10:35:34.866 #31  in    talker > server   AUDIO seq=10 pt=104 port=40010
+10:35:34.866 #32  out   server > listener AUDIO seq=10 pt=104 port=40010
+10:35:34.895 #32  in    server > listener AUDIO seq=10 pt=104 port=40010
+10:35:34.904 #33  out   talker > server   AUDIO seq=11 pt=104 port=40010
+10:35:34.923 #33  in    talker > server   AUDIO seq=11 pt=104 port=40010
+10:35:34.923 #34  out   server > listener AUDIO seq=11 pt=104 port=40010
+10:35:34.953 #34  in    server > listener AUDIO seq=11 pt=104 port=40010
+10:35:34.964 #35  out   talker > server   AUDIO seq=12 pt=104 port=40010
+10:35:34.984 #35  in    talker > server   AUDIO seq=12 pt=104 port=40010
+10:35:34.984 #36  out   server > listener AUDIO seq=12 pt=104 port=40010
+10:35:35.011 #36  in    server > listener AUDIO seq=12 pt=104 port=40010
+10:35:36.000 #37  out   talker > server   FLOOR RELEASE
+10:35:36.026 #37  in    talker > server   FLOOR RELEASE

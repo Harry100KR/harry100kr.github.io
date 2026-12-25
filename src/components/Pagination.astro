@@ -1,0 +1,48 @@
+---
+import type { Page } from "astro";
+import type { CollectionEntry } from "astro:content";
+import IconArrowLeft from "@/assets/icons/IconArrowLeft.svg";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import { useTranslations } from "@/i18n";
+
+type Props = {
+  page: Page<CollectionEntry<"posts">>;
+};
+
+const { page } = Astro.props;
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+{
+  page.lastPage > 1 && (
+    <nav
+      class="app-layout flex items-center gap-6 pb-16"
+      aria-label="Pagination"
+    >
+      {page.url.prev && (
+        <a
+          href={page.url.prev}
+          class="hover:text-accent flex min-h-11 items-center gap-1.5"
+          aria-label={t.a11y.goToPreviousPage}
+        >
+          <IconArrowLeft class="size-5" />
+          {t.pagination.prev}
+        </a>
+      )}
+      <span class="text-muted-foreground">
+        Page {page.currentPage} of {page.lastPage}
+      </span>
+      {page.url.next && (
+        <a
+          href={page.url.next}
+          class="hover:text-accent flex min-h-11 items-center gap-1.5"
+          aria-label={t.a11y.goToNextPage}
+        >
+          {t.pagination.next}
+          <IconArrowRight class="size-5" />
+        </a>
+      )}
+    </nav>
+  )
+}

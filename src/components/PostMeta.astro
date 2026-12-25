@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { readingTime } from "@/utils/readingTime";
+import { slugifyStr } from "@/utils/slugify";
+import Datetime from "./Datetime.astro";
+
+type Props = { post: CollectionEntry<"posts">; showTags?: boolean };
+
+const { post, showTags = false } = Astro.props;
+const { pubDatetime, modDatetime, timezone, tags } = post.data;
+---
+
+<div
+  class="text-muted-foreground flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.9375rem]"
+>
+  <Datetime {pubDatetime} {modDatetime} {timezone} />
+  <span class="whitespace-nowrap">{readingTime(post.body)} min read</span>
+  {
+    showTags && (
+      <ul class="flex flex-wrap gap-x-4" aria-label="Tags">
+        {tags.map(tag => (
+          <li>
+            <a
+              class="text-link"
+              href={getRelativeLocaleUrl(
+                Astro.currentLocale ?? "en",
+                `tags/${slugifyStr(tag)}/`
+              )}
+            >
+              {tag}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>

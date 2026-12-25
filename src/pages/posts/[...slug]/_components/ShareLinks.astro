@@ -1,0 +1,28 @@
+---
+import config from "@/config";
+
+const labels: Record<string, string> = {
+  x: "X",
+  linkedin: "LinkedIn",
+  mail: "Email",
+};
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+  <span class="text-muted-foreground">Share</span>
+  <button type="button" class="text-link py-1" data-copy-link={pageUrl}>
+    Copy link
+  </button>
+  {
+    config.shareLinks.map(({ name, url }) => (
+      <a
+        class="text-link py-1"
+        href={`${url}${encodeURIComponent(pageUrl)}`}
+        rel="noopener noreferrer"
+      >
+        {labels[name] ?? name}
+      </a>
+    ))
+  }
+</div>

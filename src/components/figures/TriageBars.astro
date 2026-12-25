@@ -1,0 +1,135 @@
+---
+// Counts come straight from the experiment, so the figure cannot drift from the data.
+import summary from "../../../examples/failure-triage/results/summary.json";
+
+const TOTAL = 28;
+const levels = [
+  { key: "ci", name: "CI log only" },
+  { key: "phones", name: "CI log and both phone logs" },
+  { key: "all", name: "All logs and the packet capture" },
+] as const;
+const models = [
+  { key: "claude-haiku-5-5", name: "Haiku 5.5" },
+  { key: "claude-sonnet-5-6", name: "Sonnet 5.6" },
+] as const;
+const shown = ["right", "wrong"] as const;
+
+const rows = levels.map(level => ({
+  ...level,
+  bars: models.map(model => ({
+    name: model.name,
+    counts: summary[model.key].must_choose[level.key],
+  })),
+}));
+const label = rows
+  .map(
+    row =>
+      `${row.name}: ${row.bars
+        .map(
+          bar =>
+            `${bar.name} ${shown.map(m => `${bar.counts[m]} ${m}`).join(", ")}`
+        )
+        .join("; ")}`
+  )
+  .join(". ");
+---
+
+<div class="triage" role="img" aria-label={`Answers out of 28. ${label}.`}>
+  <p class="legend">
+    {
+      shown.map(m => (
+        <span>
+          <i class={m} />
+          {m}
+        </span>
+      ))
+    }
+  </p>
+  {
+    rows.map(row => (
+      <div class="level">
+        <p class="name">{row.name}</p>
+        {row.bars.map(bar => (
+          <div class="row">
+            <span class="model">{bar.name}</span>
+            <span class="bar">
+              {shown
+                .filter(m => bar.counts[m] > 0)
+                .map(m => (
+                  <b class={m} style={{ flexGrow: bar.counts[m] }}>
+                    {bar.counts[m] / TOTAL >= 0.07 ? bar.counts[m] : ""}
+                  </b>
+                ))}
+            </span>
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .triage {
+    display: grid;
+    gap: 1.125rem;
+    padding-inline: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .triage p {
+    margin: 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    color: var(--color-muted-foreground);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .legend i {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 3px;
+  }
+  .name {
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    align-items: center;
+    margin-block-start: 0.375rem;
+  }
+  .model {
+    color: var(--color-muted-foreground);
+  }
+  .bar {
+    display: flex;
+    gap: 2px;
+  }
+  .bar b {
+    flex-basis: 0;
+    min-width: 0;
+    height: 1.5rem;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-accent-foreground);
+  }
+  .bar b:last-child {
+    border-start-end-radius: 4px;
+    border-end-end-radius: 4px;
+  }
+  .right {
+    background: var(--color-mark);
+  }
+  .wrong {
+    background: var(--color-accent);
+  }
+</style>

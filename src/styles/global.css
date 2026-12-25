@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./typography.css";
+@import "rehype-callouts/theme/obsidian";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@layer base {
+  /* Mona Sans joins "ti" and "fi", which reads oddly at body size. */
+  body {
+    font-variant-ligatures: no-common-ligatures;
+  }
+  * {
+    @apply border-border;
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-border) transparent;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  li {
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  a,
+  button,
+  input,
+  summary,
+  pre,
+  #main-content {
+    @apply outline-accent outline-offset-2 focus-visible:outline-2;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Page frame: every page shares this left edge. */
+@utility app-layout {
+  @apply mx-auto w-full max-w-[68rem] px-5 sm:px-8;
+}
+
+/* Reading column: at most 83 characters a line at 18px. */
+@utility measure {
+  @apply max-w-[39rem];
+}
+
+@utility page-title {
+  @apply text-4xl leading-[1.1] font-semibold tracking-[-0.025em] sm:text-5xl;
+}
+
+@utility text-link {
+  @apply decoration-accent/50 hover:text-accent hover:decoration-accent underline decoration-1 underline-offset-4;
+}
+
+:target {
+  scroll-margin-block: 2rem;
+}

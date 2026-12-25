@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { toTransitionName } from "@/utils/toTransitionName";
+import PostMeta from "./PostMeta.astro";
+import PostTitle from "./PostTitle.astro";
+
+type Props = { post: CollectionEntry<"posts">; heading?: "h2" | "h3" };
+
+const { post, heading: Heading = "h2" } = Astro.props;
+---
+
+<li class="border-border border-t py-7">
+  <a
+    href={getPostUrl(post.id, post.filePath, Astro.currentLocale)}
+    class="hover:text-accent"
+  >
+    <Heading
+      transition:name={toTransitionName(post.id)}
+      class="measure text-xl leading-snug font-semibold tracking-[-0.015em] sm:text-2xl"
+    >
+      <PostTitle text={post.data.title} />
+    </Heading>
+  </a>
+  <p class="measure text-muted-foreground mt-2 mb-3">{post.data.description}</p>
+  <PostMeta {post} />
+</li>

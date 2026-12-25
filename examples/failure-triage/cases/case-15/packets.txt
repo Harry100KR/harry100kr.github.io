@@ -1,0 +1,60 @@
+10:25:02.100 #1   out listener > server   REGISTER
+10:25:02.132 #1   in  listener > server   REGISTER
+10:25:02.132 #2   out   server > listener 200 REGISTER date=10:25:02.136
+10:25:02.156 #2   in    server > listener 200 REGISTER date=10:25:02.136
+10:25:02.300 #3   out   talker > server   REGISTER
+10:25:02.335 #3   in    talker > server   REGISTER
+10:25:02.335 #4   out   server > talker   200 REGISTER date=10:25:02.339
+10:25:02.361 #4   in    server > talker   200 REGISTER date=10:25:02.339
+10:25:04.000 #5   out   talker > server   INVITE audio pt=104 port=40010
+10:25:04.032 #5   in    talker > server   INVITE audio pt=104 port=40010
+10:25:04.032 #6   out   server > listener INVITE audio pt=104 port=40010
+10:25:04.053 #6   in    server > listener INVITE audio pt=104 port=40010
+10:25:04.053 #7   out listener > server   200 INVITE
+10:25:04.071 #7   in  listener > server   200 INVITE
+10:25:04.071 #8   out   server > talker   200 INVITE
+10:25:04.094 #8   in    server > talker   200 INVITE
+10:25:06.026 #9   out   talker > server   FLOOR REQUEST
+10:25:06.060 #9   in    talker > server   FLOOR REQUEST
+10:25:06.072 #10  out   server > talker   FLOOR GRANTED
+10:25:06.072 #11  out   server > listener FLOOR TAKEN by=talker
+10:25:06.095 #10  in    server > talker   FLOOR GRANTED
+10:25:06.098 #11  in    server > listener FLOOR TAKEN by=talker
+10:25:06.110 #12  out   talker > server   AUDIO seq=1 pt=104 port=40010
+10:25:06.136 #12  in    talker > server   AUDIO seq=1 pt=104 port=40010
+10:25:06.136 #13  out   server > listener AUDIO seq=1 pt=104 port=40010
+10:25:06.170 #14  out   talker > server   AUDIO seq=2 pt=104 port=40010
+10:25:06.201 #14  in    talker > server   AUDIO seq=2 pt=104 port=40010
+10:25:06.201 #15  out   server > listener AUDIO seq=2 pt=104 port=40010
+10:25:06.230 #16  out   talker > server   AUDIO seq=3 pt=104 port=40010
+10:25:06.256 #16  in    talker > server   AUDIO seq=3 pt=104 port=40010
+10:25:06.256 #17  out   server > listener AUDIO seq=3 pt=104 port=40010
+10:25:06.290 #18  out   talker > server   AUDIO seq=4 pt=104 port=40010
+10:25:06.320 #18  in    talker > server   AUDIO seq=4 pt=104 port=40010
+10:25:06.320 #19  out   server > listener AUDIO seq=4 pt=104 port=40010
+10:25:06.350 #20  out   talker > server   AUDIO seq=5 pt=104 port=40010
+10:25:06.370 #20  in    talker > server   AUDIO seq=5 pt=104 port=40010
+10:25:06.370 #21  out   server > listener AUDIO seq=5 pt=104 port=40010
+10:25:06.410 #22  out   talker > server   AUDIO seq=6 pt=104 port=40010
+10:25:06.431 #22  in    talker > server   AUDIO seq=6 pt=104 port=40010
+10:25:06.431 #23  out   server > listener AUDIO seq=6 pt=104 port=40010
+10:25:06.470 #24  out   talker > server   AUDIO seq=7 pt=104 port=40010
+10:25:06.493 #24  in    talker > server   AUDIO seq=7 pt=104 port=40010
+10:25:06.493 #25  out   server > listener AUDIO seq=7 pt=104 port=40010
+10:25:06.530 #26  out   talker > server   AUDIO seq=8 pt=104 port=40010
+10:25:06.549 #26  in    talker > server   AUDIO seq=8 pt=104 port=40010
+10:25:06.549 #27  out   server > listener AUDIO seq=8 pt=104 port=40010
+10:25:06.590 #28  out   talker > server   AUDIO seq=9 pt=104 port=40010
+10:25:06.621 #28  in    talker > server   AUDIO seq=9 pt=104 port=40010
+10:25:06.621 #29  out   server > listener AUDIO seq=9 pt=104 port=40010
+10:25:06.650 #30  out   talker > server   AUDIO seq=10 pt=104 port=40010
+10:25:06.679 #30  in    talker > server   AUDIO seq=10 pt=104 port=40010
+10:25:06.679 #31  out   server > listener AUDIO seq=10 pt=104 port=40010
+10:25:06.710 #32  out   talker > server   AUDIO seq=11 pt=104 port=40010
+10:25:06.735 #32  in    talker > server   AUDIO seq=11 pt=104 port=40010
+10:25:06.735 #33  out   server > listener AUDIO seq=11 pt=104 port=40010
+10:25:06.770 #34  out   talker > server   AUDIO seq=12 pt=104 port=40010
+10:25:06.791 #34  in    talker > server   AUDIO seq=12 pt=104 port=40010
+10:25:06.791 #35  out   server > listener AUDIO seq=12 pt=104 port=40010
+10:25:09.000 #36  out   talker > server   FLOOR RELEASE
+10:25:09.024 #36  in    talker > server   FLOOR RELEASE

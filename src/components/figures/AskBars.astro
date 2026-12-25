@@ -1,0 +1,178 @@
+---
+// Phone logs only, first run of each prompt. Counts come from the experiment.
+import summary from "../../../examples/failure-triage/results/summary-2.json";
+
+const prompts = [
+  { key: "must_choose", name: "Name the cause" },
+  {
+    key: "may_abstain",
+    name: "Name it, or say \u201Cnot enough evidence\u201D",
+  },
+  { key: "flag", name: "Name it, and say if it is settled" },
+] as const;
+const models = [
+  { key: "claude-haiku-5-5", name: "Haiku 5.5" },
+  { key: "claude-sonnet-5-6", name: "Sonnet 5.6" },
+] as const;
+
+type Counts = Record<string, number>;
+const parts = (prompt: string, c: Counts) =>
+  prompt === "flag"
+    ? [
+        { kind: "right", n: c.sure_right },
+        { kind: "right open", n: c.open_right },
+        { kind: "wrong open", n: c.open_wrong },
+        { kind: "wrong", n: c.sure_wrong },
+      ]
+    : [
+        { kind: "right", n: c.right },
+        { kind: "unsure", n: c.unsure },
+        { kind: "wrong", n: c.wrong },
+      ];
+const says: Record<string, string> = {
+  right: "right",
+  "right open": "right but marked not settled",
+  unsure: "no answer",
+  "wrong open": "wrong but marked not settled",
+  wrong: "wrong",
+};
+
+const rows = prompts.map(prompt => ({
+  name: prompt.name,
+  bars: models.map(model => ({
+    name: model.name,
+    parts: parts(
+      prompt.key,
+      summary.models[model.key][prompt.key].phones.runs[0] as Counts
+    ).filter(part => part.n > 0),
+  })),
+}));
+const label = rows
+  .map(
+    row =>
+      `${row.name}: ${row.bars
+        .map(
+          bar =>
+            `${bar.name} ${bar.parts.map(p => `${p.n} ${says[p.kind]}`).join(", ")}`
+        )
+        .join("; ")}`
+  )
+  .join(". ");
+---
+
+<div class="ask" role="img" aria-label={`Answers out of 28. ${label}.`}>
+  <p class="legend">
+    <span><i class="right"></i>right</span>
+    <span><i class="wrong"></i>wrong</span>
+    <span
+      ><i class="right open"></i><i class="wrong open"></i>marked not settled</span
+    >
+    <span><i class="unsure"></i>no answer</span>
+  </p>
+  {
+    rows.map(row => (
+      <div>
+        <p class="name">{row.name}</p>
+        {row.bars.map(bar => (
+          <div class="row">
+            <span class="model">{bar.name}</span>
+            <span class="bar">
+              {bar.parts.map(part => (
+                <b class={part.kind} style={{ flexGrow: part.n }}>
+                  <span>{part.n}</span>
+                </b>
+              ))}
+            </span>
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .ask {
+    display: grid;
+    gap: 1.125rem;
+    padding-inline: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .ask p {
+    margin: 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    color: var(--color-muted-foreground);
+  }
+  .legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .legend i {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 3px;
+  }
+  .name {
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    align-items: center;
+    margin-block-start: 0.375rem;
+  }
+  .model {
+    color: var(--color-muted-foreground);
+  }
+  .bar {
+    display: flex;
+    gap: 2px;
+  }
+  .bar b {
+    flex-basis: 0;
+    min-width: 0;
+    height: 1.5rem;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-accent-foreground);
+  }
+  .bar b:last-child {
+    border-start-end-radius: 4px;
+    border-end-end-radius: 4px;
+  }
+  .right {
+    --fill: var(--color-mark);
+    background: var(--fill);
+  }
+  .wrong {
+    --fill: var(--color-accent);
+    background: var(--fill);
+  }
+  .open {
+    background: repeating-linear-gradient(
+      135deg,
+      var(--fill) 0 3px,
+      var(--color-surface) 3px 6px
+    );
+  }
+  .bar .open span {
+    padding-inline: 0.3rem;
+    border-radius: 3px;
+    background: var(--color-surface);
+    color: var(--color-foreground);
+    line-height: 1.15;
+  }
+  .unsure,
+  .bar b.unsure {
+    background: var(--color-border);
+    color: var(--color-foreground);
+  }
+</style>

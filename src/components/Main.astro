@@ -1,0 +1,13 @@
+---
+type Props = { pageTitle: string; pageDesc?: string };
+
+const { pageTitle, pageDesc } = Astro.props;
+---
+
+<main id="main-content" class="app-layout pt-12 pb-20 sm:pt-16">
+  <h1 class="page-title">{pageTitle}</h1>
+  {pageDesc && <p class="text-muted-foreground mt-4 text-lg">{pageDesc}</p>}
+  <div class="mt-10">
+    <slot />
+  </div>
+</main>

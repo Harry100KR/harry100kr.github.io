@@ -1,0 +1,14 @@
+tests/test_registration.py::test_both_devices_register PASSED
+tests/test_floor.py::test_second_talker_is_queued PASSED
+tests/test_first_audio.py::test_listener_hears_talker_quickly FAILED
+
+____________________ test_listener_hears_talker_quickly ____________________
+  def test_listener_hears_talker_quickly(call):
+      call.talker.press_key()
+      pressed = call.talker.log_time("ptt: key down")
+      heard = call.listener.wait_for_log("audio: track state=PLAYING", timeout=3.0)
+      assert heard is not None, "no audio on the listener within 3.0 s"
+      delay = heard - pressed
+>     assert delay <= 1.0, f"first audio after {delay:.2f} s, limit 1.00 s"
+E   AssertionError: first audio after 1.65 s, limit 1.00 s
+=================== 1 failed, 2 passed ===================

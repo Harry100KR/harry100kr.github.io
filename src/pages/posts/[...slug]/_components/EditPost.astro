@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+type Props = {
+  hideEditPost?: CollectionEntry<"posts">["data"]["hideEditPost"];
+  post: CollectionEntry<"posts">;
+};
+
+const { hideEditPost, post } = Astro.props;
+const { editPost } = config.features;
+const t = useTranslations(Astro.currentLocale);
+---
+
+{
+  editPost.enabled && !hideEditPost && (
+    <a class="text-link py-1" href={`${editPost.url}${post.filePath}`}>
+      {t.post.editPage}
+    </a>
+  )
+}

@@ -1,0 +1,31 @@
+---
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+import config from "@/config";
+import { useTranslations } from "@/i18n";
+import { resolveTimezone } from "@/utils/resolveTimezone";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+type Props = {
+  pubDatetime: string | Date;
+  timezone?: string;
+  modDatetime?: string | Date | null;
+};
+
+const { pubDatetime, modDatetime, timezone: postTimezone } = Astro.props;
+
+const t = useTranslations(Astro.currentLocale);
+const isModified = modDatetime && modDatetime > pubDatetime;
+const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
+  resolveTimezone(postTimezone ?? config.site.timezone)
+);
+---
+
+<span class="whitespace-nowrap">
+  {isModified && t.post.updatedAt}
+  <time datetime={datetime.toISOString()}>{datetime.format("MMM D, YYYY")}</time
+  >
+</span>

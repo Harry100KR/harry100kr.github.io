@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Props = {
+  items: NonNullable<CollectionEntry<"posts">["data"]["evidence"]>;
+};
+
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="mt-16" aria-labelledby="evidence" data-pagefind-ignore>
+      <h2
+        id="evidence"
+        class="text-[1.625rem] leading-tight font-semibold tracking-[-0.015em] sm:text-[1.75rem]"
+      >
+        Evidence
+      </h2>
+      <p class="text-muted-foreground mt-2">
+        The sources behind this post, open for you to check.
+      </p>
+      <ul class="mt-6">
+        {items.map(({ title, url, shows }) => (
+          <li class="border-border border-t py-4">
+            <a class="text-link font-medium" href={url}>
+              {title}
+            </a>
+            <p class="text-muted-foreground mt-1">{shows}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

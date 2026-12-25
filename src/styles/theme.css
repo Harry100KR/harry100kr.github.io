@@ -1,0 +1,43 @@
+/* Register design tokens for Tailwind v4. Roles are explained in DESIGN.md. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-mark: var(--mark);
+  --font-app:
+    var(--font-mona-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-google-sans-code), ui-monospace, monospace;
+}
+
+/* The violet and mint come from the pixel art on the GitHub profile. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f8f7fb;
+  --surface: #ffffff;
+  --foreground: #1c1829;
+  --accent: #5443c9;
+  --accent-foreground: #ffffff;
+  --muted: #eceaf4;
+  --muted-foreground: #5f586f;
+  --border: #dfdbe8;
+  --mark: #17795f;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #131119;
+  --surface: #1c1925;
+  --foreground: #eceaf2;
+  --accent: #b3a7ff;
+  --accent-foreground: #131119;
+  --muted: #262231;
+  --muted-foreground: #aaa3ba;
+  --border: #353043;
+  --mark: #6fe3c1;
+}

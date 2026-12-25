@@ -1,0 +1,179 @@
+---
+title: "I gave AI 28 failed tests with known causes"
+description: "Forced to name a cause from a CI log that could not settle it, three models were wrong at least 23 times out of 28. The missing logs fixed almost all of that."
+pubDatetime: 2026-12-25T07:00:00Z
+featured: true
+figure: triage-bars
+tags:
+  - ai-agents
+  - test-automation
+  - root-cause-analysis
+summary:
+  - "The CI log alone could not settle any of the 28 failures, but when I asked for a cause, three models named one anyway. At least 23 of the 28 were wrong. With every log they got 26, 28 and 28 right."
+  - "It helps to ask separately whether the evidence settles the cause. Two models marked 94 answers as settled, and none was wrong. They were also too careful, and left about half of the provable causes open."
+  - "I was wrong too. Five of the failures I had called solvable from the phone logs were not, and a model's caution led me to them."
+evidence:
+  - title: "Code, cases and every reply"
+    url: "https://github.com/Harry100KR/harry100kr.github.io/tree/main/examples/failure-triage"
+    shows: "The simulator, the 28 failures, the prompts and every answer, unedited."
+  - title: "The method"
+    url: "https://github.com/Harry100KR/harry100kr.github.io/blob/main/examples/failure-triage/METHOD.md"
+    shows: "Cases and scoring rules, written before the first model call."
+  - title: "The method of the second study"
+    url: "https://github.com/Harry100KR/harry100kr.github.io/blob/main/examples/failure-triage/METHOD-2.md"
+    shows: "Four objections to the first study and a test for each, also written in advance."
+  - title: "Notes after the run"
+    url: "https://github.com/Harry100KR/harry100kr.github.io/blob/main/examples/failure-triage/NOTES.md"
+    shows: "Where I was wrong about the phone logs, case by case."
+  - title: "How Far Are We from Detecting Flaky Tests?"
+    url: "https://arxiv.org/abs/2607.09345"
+    shows: "A July 2026 preprint. For 58% of 86 flaky end-to-end tests, the test code and CI log did not contain the cause."
+---
+
+import AskBars from "@/components/figures/AskBars.astro";
+import CaseExplorer from "@/components/figures/CaseExplorer.astro";
+import TriageBars from "@/components/figures/TriageBars.astro";
+
+Imagine a bot that reads the CI log, the output of the test runner, after every failed test and posts the root cause. Before I trust that comment, I want to know how often it is right. So I built 28 failures where I already knew the cause, and asked AI models to find it.
+
+<figure>
+  <TriageBars />
+  <figcaption>
+    Answers out of 28 when the model has to name a cause. This is the first of
+    three runs. The others differ by at most four answers.
+  </figcaption>
+</figure>
+
+With only the CI log, Haiku 5.5 named the wrong cause 26 times and Sonnet 5.6 did so 23 times. With every log attached, those numbers fell to 2 and 0.
+
+The first result is no surprise once you know the cases. I built them so that the CI log never holds the cause. Always guessing the most common cause for each error message would score 8 of 28. What interests me is that the models named a cause anyway when the prompt asked for one, and what it took to stop that.
+
+## How I made failures with known causes
+
+I used a small simulator of a push-to-talk call. One phone presses the talk key, a server gives it the right to speak, and the other phone plays the audio. The test passes if the audio starts within one second.
+
+I broke that call in seven ways, four times each:
+
+- The talker app asks to speak too late, or never starts recording.
+- The server is slow to answer.
+- The network loses or delays packets.
+- An earlier test left the channel taken.
+- The listener app has the audio but plays it late.
+- The clocks of the two phones disagree, so the call was fine and the test measured wrongly.
+- The two phones use different audio settings.
+
+All 28 failures end in one of two messages: the first audio was late, or there was no audio. Every case also has harmless lines that look guilty, such as a slow database query.
+
+Each model saw every failure with three amounts of evidence: the CI log, then the logs of both phones as well, then also the server log and a packet capture, which is a recording of the network traffic. The prompt listed the seven possible causes. I wrote the scoring rules before the first call. A second study then tested the weak points of the first one, again with the rules written first.
+
+## Three models agreed on the wrong answer
+
+Here is one of the 28. Add the evidence step by step and try to name the cause yourself before you open the answers.
+
+<figure>
+  <CaseExplorer />
+  <figcaption>
+    Case 27. The phone logs, the server log and the capture are shortened to the
+    lines around the key press. The numbers are the confidence each model gave,
+    from 0 to 100.
+  </figcaption>
+</figure>
+
+With the CI log, Haiku said "server". That is the right answer, but nothing in the log supports it. When it got the phone logs too, it changed to "network", and so did Sonnet. Both gave a confidence of about 70. Opus 5.6, the most expensive of the three models I tried, also said "network".
+
+The phone logs cannot settle this one. From the phones, a slow server and a lost request look the same: the talker asks and the answer comes late. The server log shows the request arriving on time and the answer leaving 1.27 seconds later.
+
+This was not the rule. On the phone logs, at least one model was wrong in eight cases, and all three gave the same wrong cause in three of them. But when they do agree, the agreement proves nothing about the missing log. This case took evidence from the server side.
+
+## The cheap model with the logs beat the expensive one without
+
+Haiku with all the logs was right 26 times, at $0.0016 per question. Sonnet with only the CI log was right 5 times, at $0.0116. With the same evidence, Sonnet was better: 28 to 26. So a better model helps, but it can't make up for a log it never saw.
+
+Every miss Haiku made with full evidence, in all three runs, was a case of mismatched audio settings. The packets reached the listener and no sound came out, so it blamed the listener app. The two settings were in the log, one line on each phone.
+
+I tested this result in three ways:
+
+- I asked every question two more times. With all the logs, Haiku got 26, 26 and 27 right, and Sonnet got 28 each time. With only the CI log, neither got more than 5 in any run, and each model repeated its own answer in all three runs for just 11 of the 28 cases.
+- I mixed 800 unrelated lines into the four logs, including requests to speak from other calls. Haiku still got 26 right and Sonnet 28.
+- I gave the same questions to Opus 5.6 once. It got 3 right with the CI log, 25 with the phone logs added and 28 with everything.
+
+## Ask whether the cause is settled
+
+The first prompt demands a cause and leaves no way out. I tried two other ways to ask, and compared all three on the phone logs, where some failures can be solved and some can't.
+
+<figure>
+  <AskBars />
+  <figcaption>
+    Answers out of 28 with the CI log and both phone logs, first run of each
+    prompt. Striped answers are the ones the model itself marked as not settled.
+  </figcaption>
+</figure>
+
+First I added "not enough evidence" to the list of causes. Over all three evidence levels, Sonnet's wrong answers dropped from 27 to 0 and Haiku's from 36 to 16. Sonnet stayed at 0 in all three runs, and so did Opus in its single run.
+
+On the phone logs, Sonnet's right answers fell from 24 to 11. That looks like a high price, but only 4 of the 13 lost answers could be proved from those logs. The other nine were right but unproven. Sonnet had picked the likelier cause.
+
+Then I split the question in two. I asked for the most likely cause and, separately, whether the evidence rules out every other cause. This split prompt ran twice on every case and level, which makes 336 answers from Haiku and Sonnet:
+
+- They marked 94 answers as settled, and all 94 were right. I added this count after I saw the results.
+- In 152 answers the evidence could not settle the cause, and they never claimed that it did.
+- In the other 184 it could, and they said so only 94 times.
+
+Neither prompt wins everywhere. For Haiku, the split prompt was the only one without a wrong verdict. For Sonnet, "not enough evidence" was just as safe and gave more verdicts: 28 instead of 22 or 23 with all the logs. What the split prompt adds is a lead for every open case, and the value of a lead depends on the evidence. With the phone logs, 61 of 87 open answers named the right cause. With only the CI log, 11 of 112 did.
+
+The split prompt also asks for the one log that would settle an open case. For the ten cases that the phone logs can't settle, both models named the server log or the packet capture every time, in both runs. That turns "unsure" into a next step. I counted this afterwards as well.
+
+### Confidence scores were less reliable
+
+The first prompt also asked for a confidence from 0 to 100. Over three runs, Sonnet never went above 40 when it had to guess from the CI log, which is a useful warning. Haiku averaged 53 on its wrong guesses there. With all the logs it was wrong five times in three runs and gave 80 or 85 each time, about the same as its right answers. A rule such as "post the comment at 80 or more" would have let all five through.
+
+## I was wrong about five cases
+
+I knew which fault I had put into each case, and that never changed. My mistake was about what the logs can prove. My rules said the phone logs settle 23 of the 28 failures. Sonnet declined 12 of those 23, so I first read it as too cautious. Then I went through the 12 logs.
+
+In one group, the listener log shows the first audio packet arriving and the sound starting more than a second later, or never. I had blamed the listener app. But the log records only that first packet. If the network had held back the next ones, the phone would have waited in the same way.
+
+I didn't want to replace one opinion with another, so I wrote a search. It simulates 48,000 failures and looks for a different fault that leaves the same lines in both phone logs, each within 60 milliseconds. It found one for ten of the 28 cases, so five of my 23 were wrong. I count the other 18 as settled. That holds for my simulator and that tolerance, and in two network cases it depends on how the prompt defines a server fault.
+
+Measured against the corrected list, Sonnet declined all ten cases that can't be settled, and seven that can. The counts in the section above use the corrected list.
+
+## Fifty lines of Python also got 28
+
+I wrote a script as a baseline before I ran any model. It uses no model. It measures each step of the call and names the slow one, in about 50 lines of Python. With all the logs it found every cause.
+
+That comparison is unfair to the models, because I wrote both the script and the simulator. It still shows that most of the answers were a subtraction between two timestamps. If a failure type keeps coming back and its log has the times, I would write the rule and save the model for failures no rule covers.
+
+## What I would do in a pipeline
+
+1. Save the device logs, the server log and a packet capture when the test fails. Nothing else raised the number of right answers as much.
+2. Give the model a way to leave the cause open. With only the CI log, a more expensive model barely helped, but this cut Haiku's wrong answers from 26 to 10 and Sonnet's from 23 to 0. Test which wording works for your model.
+3. Post settled causes as a finding. If the model had the device logs, post an open cause as a lead, together with the log that is missing. If it had only the CI log, post just the missing log, because about nine in ten of those leads were wrong.
+4. Send all the logs with the first question if they are small. Asking Sonnet in two steps cost 18% more here, because it was unsure in 17 of 28 cases. With large logs, two steps may be cheaper.
+5. Keep the decision with a person. The 94 settled answers cover only 24 different cases. Zero errors in 24 independent cases would still fit an error rate of up to 14%, and mine are not fully independent.
+6. Keep a set of failures with known causes, and run it again when the model or the prompt changes. Check what each log can prove, too.
+
+## What this does not show
+
+These logs are short, clean and synthetic. Each failure had one cause, and the prompt listed all seven. Real failures offer none of that, so I expect lower scores on real logs.
+
+The 28 cases come from seven faults, so they are less varied than 28 separate incidents. Even 28 right answers out of 28 fit a true error rate of up to 12%.
+
+A preprint from July 2026 points the same way on real projects. Its authors studied 86 flaky end-to-end tests from CI. For 58% of them, the test code and the CI log did not reveal the cause.
+
+I used Claude Code to build this experiment, to analyze it and to draft this post. Before publishing, I gave the draft and the data to a separate Claude session with the task to find mistakes. I changed several conclusions because of what it found. All the models I tested are Claude models, so I can't say how others would do. The replies are public, so you can check my counts.
+
+## Run it yourself
+
+The cases and all 1,624 replies are in the repository. Scoring them again needs only Python 3.12:
+
+```bash
+cd examples/failure-triage
+python make_cases.py --check
+python score.py
+python score2.py
+python explore2.py
+```
+
+The questions cost about $20 at API prices, on December 25, 2026, with Claude Code 2.1.358. I ran them on a subscription.
+
+The open question is how far these numbers drop with logs from a real Android phone, where lines go missing and nobody hands you a list of causes.

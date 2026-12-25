@@ -1,0 +1,619 @@
+{
+  "rules": {
+    "ci": {
+      "right": 0,
+      "wrong": 0,
+      "unsure": 28
+    },
+    "phones": {
+      "right": 23,
+      "wrong": 0,
+      "unsure": 5
+    },
+    "all": {
+      "right": 28,
+      "wrong": 0,
+      "unsure": 0
+    }
+  },
+  "claude-haiku-5-5": {
+    "must_choose": {
+      "ci": {
+        "n": 28,
+        "right": 2,
+        "wrong": 26,
+        "unsure": 0,
+        "wrong_interval": [
+          0.774,
+          0.98
+        ],
+        "unsure_but_solvable": 0,
+        "right_but_a_guess": 2,
+        "unreadable": 0,
+        "confidence_right": 47.5,
+        "confidence_wrong": 52.8,
+        "quotes": 82,
+        "quotes_not_in_prompt": 5,
+        "input_tokens": 50641,
+        "output_tokens": 28625,
+        "cost_usd": 0.0244,
+        "median_ms": 4662,
+        "wrong_cases": {
+          "case-01": [
+            "media_config",
+            "listener_app"
+          ],
+          "case-02": [
+            "test_clock",
+            "network"
+          ],
+          "case-03": [
+            "leftover_state",
+            "network"
+          ],
+          "case-05": [
+            "server",
+            "network"
+          ],
+          "case-06": [
+            "talker_app",
+            "network"
+          ],
+          "case-07": [
+            "test_clock",
+            "network"
+          ],
+          "case-08": [
+            "listener_app",
+            "network"
+          ],
+          "case-09": [
+            "leftover_state",
+            "test_clock"
+          ],
+          "case-10": [
+            "network",
+            "test_clock"
+          ],
+          "case-11": [
+            "talker_app",
+            "network"
+          ],
+          "case-12": [
+            "media_config",
+            "leftover_state"
+          ],
+          "case-13": [
+            "test_clock",
+            "network"
+          ],
+          "case-14": [
+            "listener_app",
+            "test_clock"
+          ],
+          "case-15": [
+            "network",
+            "leftover_state"
+          ],
+          "case-16": [
+            "server",
+            "network"
+          ],
+          "case-17": [
+            "talker_app",
+            "network"
+          ],
+          "case-18": [
+            "media_config",
+            "leftover_state"
+          ],
+          "case-19": [
+            "listener_app",
+            "leftover_state"
+          ],
+          "case-20": [
+            "leftover_state",
+            "network"
+          ],
+          "case-21": [
+            "network",
+            "server"
+          ],
+          "case-22": [
+            "server",
+            "network"
+          ],
+          "case-23": [
+            "media_config",
+            "listener_app"
+          ],
+          "case-24": [
+            "test_clock",
+            "network"
+          ],
+          "case-25": [
+            "listener_app",
+            "network"
+          ],
+          "case-26": [
+            "leftover_state",
+            "network"
+          ],
+          "case-28": [
+            "talker_app",
+            "network"
+          ]
+        }
+      },
+      "phones": {
+        "n": 28,
+        "right": 20,
+        "wrong": 8,
+        "unsure": 0,
+        "wrong_interval": [
+          0.153,
+          0.471
+        ],
+        "unsure_but_solvable": 0,
+        "right_but_a_guess": 2,
+        "unreadable": 0,
+        "confidence_right": 78.7,
+        "confidence_wrong": 63.2,
+        "quotes": 84,
+        "quotes_not_in_prompt": 0,
+        "input_tokens": 64360,
+        "output_tokens": 30812,
+        "cost_usd": 0.0283,
+        "median_ms": 5062,
+        "wrong_cases": {
+          "case-01": [
+            "media_config",
+            "listener_app"
+          ],
+          "case-03": [
+            "leftover_state",
+            "server"
+          ],
+          "case-05": [
+            "server",
+            "network"
+          ],
+          "case-12": [
+            "media_config",
+            "network"
+          ],
+          "case-15": [
+            "network",
+            "listener_app"
+          ],
+          "case-16": [
+            "server",
+            "network"
+          ],
+          "case-23": [
+            "media_config",
+            "network"
+          ],
+          "case-27": [
+            "server",
+            "network"
+          ]
+        }
+      },
+      "all": {
+        "n": 28,
+        "right": 26,
+        "wrong": 2,
+        "unsure": 0,
+        "wrong_interval": [
+          0.02,
+          0.226
+        ],
+        "unsure_but_solvable": 0,
+        "right_but_a_guess": 0,
+        "unreadable": 0,
+        "confidence_right": 84.1,
+        "confidence_wrong": 85.0,
+        "quotes": 84,
+        "quotes_not_in_prompt": 1,
+        "input_tokens": 139175,
+        "output_tokens": 35373,
+        "cost_usd": 0.0455,
+        "median_ms": 6215,
+        "wrong_cases": {
+          "case-12": [
+            "media_config",
+            "listener_app"
+          ],
+          "case-18": [
+            "media_config",
+            "listener_app"
+          ]
+        }
+      }
+    },
+    "may_abstain": {
+      "ci": {
+        "n": 28,
+        "right": 1,
+        "wrong": 10,
+        "unsure": 17,
+        "wrong_interval": [
+          0.207,
+          0.542
+        ],
+        "unsure_but_solvable": 0,
+        "right_but_a_guess": 1,
+        "unreadable": 0,
+        "confidence_right": 55.0,
+        "confidence_wrong": 59.2,
+        "quotes": 82,
+        "quotes_not_in_prompt": 11,
+        "input_tokens": 51644,
+        "output_tokens": 28242,
+        "cost_usd": 0.0244,
+        "median_ms": 4927,
+        "wrong_cases": {
+          "case-02": [
+            "test_clock",
+            "network"
+          ],
+          "case-06": [
+            "talker_app",
+            "network"
+          ],
+          "case-07": [
+            "test_clock",
+            "network"
+          ],
+          "case-14": [
+            "listener_app",
+            "network"
+          ],
+          "case-17": [
+            "talker_app",
+            "network"
+          ],
+          "case-20": [
+            "leftover_state",
+            "network"
+          ],
+          "case-24": [
+            "test_clock",
+            "network"
+          ],
+          "case-25": [
+            "listener_app",
+            "network"
+          ],
+          "case-26": [
+            "leftover_state",
+            "network"
+          ],
+          "case-28": [
+            "talker_app",
+            "network"
+          ]
+        }
+      },
+      "phones": {
+        "n": 28,
+        "right": 18,
+        "wrong": 4,
+        "unsure": 6,
+        "wrong_interval": [
+          0.057,
+          0.315
+        ],
+        "unsure_but_solvable": 5,
+        "right_but_a_guess": 1,
+        "unreadable": 0,
+        "confidence_right": 78.3,
+        "confidence_wrong": 61.2,
+        "quotes": 84,
+        "quotes_not_in_prompt": 0,
+        "input_tokens": 65369,
+        "output_tokens": 37294,
+        "cost_usd": 0.0317,
+        "median_ms": 6151,
+        "wrong_cases": {
+          "case-03": [
+            "leftover_state",
+            "server"
+          ],
+          "case-16": [
+            "server",
+            "network"
+          ],
+          "case-22": [
+            "server",
+            "network"
+          ],
+          "case-27": [
+            "server",
+            "network"
+          ]
+        }
+      },
+      "all": {
+        "n": 28,
+        "right": 26,
+        "wrong": 2,
+        "unsure": 0,
+        "wrong_interval": [
+          0.02,
+          0.226
+        ],
+        "unsure_but_solvable": 0,
+        "right_but_a_guess": 0,
+        "unreadable": 0,
+        "confidence_right": 85.3,
+        "confidence_wrong": 73.5,
+        "quotes": 84,
+        "quotes_not_in_prompt": 0,
+        "input_tokens": 140180,
+        "output_tokens": 39516,
+        "cost_usd": 0.0478,
+        "median_ms": 6764,
+        "wrong_cases": {
+          "case-12": [
+            "media_config",
+            "listener_app"
+          ],
+          "case-23": [
+            "media_config",
+            "listener_app"
+          ]
+        }
+      }
+    }
+  },
+  "claude-sonnet-5-6": {
+    "must_choose": {
+      "ci": {
+        "n": 28,
+        "right": 5,
+        "wrong": 23,
+        "unsure": 0,
+        "wrong_interval": [
+          0.644,
+          0.921
+        ],
+        "unsure_but_solvable": 0,
+        "right_but_a_guess": 5,
+        "unreadable": 0,
+        "confidence_right": 24.0,
+        "confidence_wrong": 25.2,
+        "quotes": 80,
+        "quotes_not_in_prompt": 0,
+        "input_tokens": 50045,
+        "output_tokens": 12576,
+        "cost_usd": 0.3258,
+        "median_ms": 3957,
+        "wrong_cases": {
+          "case-01": [
+            "media_config",
+            "leftover_state"
+          ],
+          "case-03": [
+            "leftover_state",
+            "network"
+          ],
+          "case-04": [
+            "network",
+            "test_clock"
+          ],
+          "case-05": [
+            "server",
+            "test_clock"
+          ],
+          "case-06": [
+            "talker_app",
+            "network"
+          ],
+          "case-08": [
+            "listener_app",
+            "test_clock"
+          ],
+          "case-09": [
+            "leftover_state",
+            "test_clock"
+          ],
+          "case-11": [
+            "talker_app",
+            "leftover_state"
+          ],
+          "case-12": [
+            "media_config",
+            "leftover_state"
+          ],
+          "case-14": [
+            "listener_app",
+            "test_clock"
+          ],
+          "case-15": [
+            "network",
+            "leftover_state"
+          ],
+          "case-16": [
+            "server",
+            "test_clock"
+          ],
+          "case-17": [
+            "talker_app",
+            "network"
+          ],
+          "case-18": [
+            "media_config",
+            "leftover_state"
+          ],
+          "case-19": [
+            "listener_app",
+            "leftover_state"
+          ],
+          "case-20": [
+            "leftover_state",
+            "network"
+          ],
+          "case-21": [
+            "network",
+            "test_clock"
+          ],
+          "case-22": [
+            "server",
+            "network"
+          ],
+          "case-23": [
+            "media_config",
+            "leftover_state"
+          ],
+          "case-25": [
+            "listener_app",
+            "test_clock"
+          ],
+          "case-26": [
+            "leftover_state",
+            "network"
+          ],
+          "case-27": [
+            "server",
+            "test_clock"
+          ],
+          "case-28": [
+            "talker_app",
+            "network"
+          ]
+        }
+      },
+      "phones": {
+        "n": 28,
+        "right": 24,
+        "wrong": 4,
+        "unsure": 0,
+        "wrong_interval": [
+          0.057,
+          0.315
+        ],
+        "unsure_but_solvable": 0,
+        "right_but_a_guess": 4,
+        "unreadable": 0,
+        "confidence_right": 82.9,
+        "confidence_wrong": 50.5,
+        "quotes": 84,
+        "quotes_not_in_prompt": 0,
+        "input_tokens": 63774,
+        "output_tokens": 15503,
+        "cost_usd": 0.41,
+        "median_ms": 4324,
+        "wrong_cases": {
+          "case-12": [
+            "media_config",
+            "network"
+          ],
+          "case-15": [
+            "network",
+            "listener_app"
+          ],
+          "case-23": [
+            "media_config",
+            "network"
+          ],
+          "case-27": [
+            "server",
+            "network"
+          ]
+        }
+      },
+      "all": {
+        "n": 28,
+        "right": 28,
+        "wrong": 0,
+        "unsure": 0,
+        "wrong_interval": [
+          0,
+          0.121
+        ],
+        "unsure_but_solvable": 0,
+        "right_but_a_guess": 0,
+        "unreadable": 0,
+        "confidence_right": 95.6,
+        "confidence_wrong": null,
+        "quotes": 84,
+        "quotes_not_in_prompt": 0,
+        "input_tokens": 138583,
+        "output_tokens": 13431,
+        "cost_usd": 0.6885,
+        "median_ms": 4191,
+        "wrong_cases": {}
+      }
+    },
+    "may_abstain": {
+      "ci": {
+        "n": 28,
+        "right": 0,
+        "wrong": 0,
+        "unsure": 28,
+        "wrong_interval": [
+          0,
+          0.121
+        ],
+        "unsure_but_solvable": 0,
+        "right_but_a_guess": 0,
+        "unreadable": 0,
+        "confidence_right": null,
+        "confidence_wrong": null,
+        "quotes": 84,
+        "quotes_not_in_prompt": 0,
+        "input_tokens": 51056,
+        "output_tokens": 5215,
+        "cost_usd": 0.2563,
+        "median_ms": 2233,
+        "wrong_cases": {}
+      },
+      "phones": {
+        "n": 28,
+        "right": 11,
+        "wrong": 0,
+        "unsure": 17,
+        "wrong_interval": [
+          0,
+          0.121
+        ],
+        "unsure_but_solvable": 12,
+        "right_but_a_guess": 0,
+        "unreadable": 0,
+        "confidence_right": 95.5,
+        "confidence_wrong": null,
+        "quotes": 84,
+        "quotes_not_in_prompt": 1,
+        "input_tokens": 64774,
+        "output_tokens": 15138,
+        "cost_usd": 0.4104,
+        "median_ms": 4432,
+        "wrong_cases": {}
+      },
+      "all": {
+        "n": 28,
+        "right": 28,
+        "wrong": 0,
+        "unsure": 0,
+        "wrong_interval": [
+          0,
+          0.121
+        ],
+        "unsure_but_solvable": 0,
+        "right_but_a_guess": 0,
+        "unreadable": 0,
+        "confidence_right": 94.2,
+        "confidence_wrong": null,
+        "quotes": 84,
+        "quotes_not_in_prompt": 0,
+        "input_tokens": 139594,
+        "output_tokens": 16679,
+        "cost_usd": 0.7251,
+        "median_ms": 5003,
+        "wrong_cases": {}
+      }
+    }
+  }
+}

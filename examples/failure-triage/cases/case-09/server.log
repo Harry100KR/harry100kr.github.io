@@ -1,0 +1,11 @@
+10:33:34.128 I reg: listener registered expires=3600
+10:33:34.326 I reg: talker registered expires=3600
+10:33:36.029 I call: c-71 INVITE talker audio pt=104 port=40010
+10:33:36.094 I call: c-71 established
+10:33:36.990 W db: slow query 877 ms presence_history
+10:33:38.060 I floor: c-71 REQUEST from talker
+10:33:38.060 I floor: c-71 talker queued position=1 holder=user-3
+10:33:39.694 I floor: c-71 holder=user-3 hold time over
+10:33:39.694 I floor: c-71 GRANTED to talker
+10:33:39.771 I media: c-71 relay talker > listener seq=1
+10:33:41.031 I floor: c-71 released by talker

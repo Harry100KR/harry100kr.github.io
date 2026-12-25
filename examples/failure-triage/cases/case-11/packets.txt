@@ -1,0 +1,24 @@
+10:33:57.100 #1   out listener > server   REGISTER
+10:33:57.123 #1   in  listener > server   REGISTER
+10:33:57.123 #2   out   server > listener 200 REGISTER date=10:33:57.123
+10:33:57.153 #2   in    server > listener 200 REGISTER date=10:33:57.123
+10:33:57.300 #3   out   talker > server   REGISTER
+10:33:57.327 #3   in    talker > server   REGISTER
+10:33:57.327 #4   out   server > talker   200 REGISTER date=10:33:57.327
+10:33:57.348 #4   in    server > talker   200 REGISTER date=10:33:57.327
+10:33:59.000 #5   out   talker > server   INVITE audio pt=104 port=40010
+10:33:59.024 #5   in    talker > server   INVITE audio pt=104 port=40010
+10:33:59.024 #6   out   server > listener INVITE audio pt=104 port=40010
+10:33:59.051 #6   in    server > listener INVITE audio pt=104 port=40010
+10:33:59.051 #7   out listener > server   200 INVITE
+10:33:59.081 #7   in  listener > server   200 INVITE
+10:33:59.081 #8   out   server > talker   200 INVITE
+10:33:59.112 #8   in    server > talker   200 INVITE
+10:34:01.012 #9   out   talker > server   FLOOR REQUEST
+10:34:01.037 #9   in    talker > server   FLOOR REQUEST
+10:34:01.042 #10  out   server > talker   FLOOR GRANTED
+10:34:01.042 #11  out   server > listener FLOOR TAKEN by=talker
+10:34:01.067 #11  in    server > listener FLOOR TAKEN by=talker
+10:34:01.076 #10  in    server > talker   FLOOR GRANTED
+10:34:04.000 #12  out   talker > server   FLOOR RELEASE
+10:34:04.034 #12  in    talker > server   FLOOR RELEASE

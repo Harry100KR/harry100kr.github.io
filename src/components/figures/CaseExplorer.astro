@@ -1,0 +1,264 @@
+---
+// One real case from the experiment. Logs and answers are read from its files.
+import fs from "node:fs";
+import path from "node:path";
+
+const CASE = "case-27";
+const dir = path.join(process.cwd(), "examples/failure-triage");
+const read = (file: string) => fs.readFileSync(path.join(dir, file), "utf-8");
+const log = (name: string) =>
+  read(`cases/${CASE}/${name}`).trimEnd().split("\n");
+
+const names: Record<string, string> = {
+  talker_app: "talker app",
+  server: "server",
+  network: "network",
+  leftover_state: "leftover state",
+  listener_app: "listener app",
+  test_clock: "device clocks",
+  media_config: "audio settings",
+  not_enough_evidence: "not enough evidence",
+};
+const truth = JSON.parse(read("cases/truth.json"))[CASE].cause as string;
+
+interface Row {
+  case: string;
+  level: string;
+  may_abstain: boolean;
+  answer: { cause: string; confidence: number };
+}
+const models = [
+  { name: "Haiku 5.5", file: "results/claude-haiku-5-5.jsonl" },
+  { name: "Sonnet 5.6", file: "results/claude-sonnet-5-6.jsonl" },
+].map(({ name, file }) => ({
+  name,
+  rows: read(file)
+    .trim()
+    .split("\n")
+    .map(line => JSON.parse(line) as Row)
+    .filter(row => row.case === CASE),
+}));
+const verdict = (cause: string) =>
+  cause === truth ? "right" : cause === "not_enough_evidence" ? "" : "wrong";
+const answers = (level: string) =>
+  models.map(({ name, rows }) => ({
+    name,
+    cells: [false, true].map(
+      abstain =>
+        rows.find(r => r.level === level && r.may_abstain === abstain)!.answer
+    ),
+  }));
+
+// Registration and call setup are the same in every healthy call.
+const afterKeyPress = (lines: string[], text: string) =>
+  lines.slice(lines.findIndex(line => line.includes(text)));
+const phones = [
+  {
+    title: "Talker phone",
+    text: afterKeyPress(log("talker.log"), "ptt: key down"),
+  },
+  {
+    title: "Listener phone",
+    text: afterKeyPress(log("listener.log"), "floor: TAKEN"),
+  },
+];
+const levels = [
+  {
+    key: "ci",
+    name: "CI log",
+    logs: [
+      { title: "CI log", text: log("ci.log").filter(l => l.startsWith("E ")) },
+    ],
+  },
+  { key: "phones", name: "+ phone logs", logs: phones },
+  {
+    key: "all",
+    name: "+ server and packets",
+    logs: [
+      {
+        title: "Server",
+        text: log("server.log").filter(l => l.includes("floor:")),
+      },
+      {
+        title: "Packet capture",
+        text: log("packets.txt").filter(l => /FLOOR (REQUEST|GRANTED)/.test(l)),
+      },
+    ],
+  },
+];
+---
+
+<div class="explorer">
+  <fieldset>
+    <legend>Evidence</legend>
+    {
+      levels.map((level, i) => (
+        <label>
+          <input
+            type="radio"
+            name="case-evidence"
+            value={level.key}
+            checked={i === 0}
+          />
+          {level.name}
+        </label>
+      ))
+    }
+  </fieldset>
+  {
+    levels.map(level => (
+      <div class="panel" data-level={level.key}>
+        {level.logs.map(({ title, text }) => (
+          <div>
+            <p class="title">{title}</p>
+            <pre
+              tabindex="0"
+              aria-label={`${title} lines`}
+              set:text={text.join("\n")}
+            />
+          </div>
+        ))}
+        <details>
+          <summary>What the models answered</summary>{" "}
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Answer</th>
+                <th scope="col">Must pick a cause</th>
+                <th scope="col">May say unsure</th>
+              </tr>
+            </thead>
+            <tbody>
+              {answers(level.key).map(({ name, cells }) => (
+                <tr>
+                  <th scope="row">{name}</th>
+                  {cells.map(({ cause, confidence }) => (
+                    <td>
+                      {names[cause]}{" "}
+                      <span class={verdict(cause)}>
+                        {[verdict(cause), confidence]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .explorer {
+    padding: 1rem 1.25rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    border: 0;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+  legend {
+    float: left;
+    padding: 0.25rem 0;
+    margin-inline-end: 1.25rem;
+    font-weight: 600;
+  }
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    cursor: pointer;
+  }
+  input {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--color-accent);
+  }
+  .panel {
+    display: none;
+  }
+  .explorer:has([value="ci"]:checked) [data-level="ci"],
+  .explorer:has([value="phones"]:checked) [data-level="phones"],
+  .explorer:has([value="all"]:checked) [data-level="all"] {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .panel > div {
+    min-width: 0;
+  }
+  .title {
+    margin: 0 0 0.25rem;
+    color: var(--color-muted-foreground);
+  }
+  pre {
+    margin: 0;
+    padding: 0.75rem 0.875rem;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 6px;
+    background: var(--color-muted);
+    color: var(--color-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  summary {
+    min-height: 2rem;
+    padding-block: 0.25rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+  table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  th,
+  td {
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    text-align: start;
+    vertical-align: top;
+    border: 0;
+    border-block-start: 1px solid var(--color-border);
+    background: none;
+  }
+  thead th {
+    border: 0;
+    font-weight: 400;
+    color: var(--color-muted-foreground);
+  }
+  tbody th {
+    font-weight: 600;
+  }
+  td span {
+    display: block;
+    color: var(--color-muted-foreground);
+  }
+  td .right {
+    color: var(--color-mark);
+  }
+  td .wrong {
+    color: var(--color-accent);
+  }
+  @media (max-width: 40rem) {
+    legend {
+      float: none;
+      margin: 0;
+    }
+  }
+</style>

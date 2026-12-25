@@ -1,0 +1,142 @@
+@plugin "@tailwindcss/typography";
+
+@layer base {
+  .app-prose {
+    @apply prose text-foreground max-w-none text-[1.0625rem] sm:text-lg;
+
+    line-height: 1.7;
+
+    h2,
+    h3,
+    h4 {
+      @apply text-foreground font-semibold tracking-[-0.015em];
+    }
+
+    h2 {
+      @apply mt-16 mb-4 text-[1.625rem] leading-tight sm:text-[1.75rem];
+    }
+
+    h3 {
+      @apply mt-10 mb-3 text-xl leading-snug;
+    }
+
+    p,
+    ul,
+    ol {
+      @apply my-5;
+    }
+
+    strong {
+      @apply text-foreground font-semibold;
+    }
+
+    a {
+      @apply text-link text-foreground font-medium wrap-break-word;
+    }
+
+    li {
+      @apply marker:text-muted-foreground my-2;
+    }
+
+    ul {
+      @apply overflow-x-clip;
+    }
+
+    hr {
+      @apply border-border;
+    }
+
+    figure {
+      @apply my-10;
+    }
+
+    img {
+      @apply mx-auto my-0;
+    }
+
+    img[role="button"] {
+      @apply cursor-zoom-in;
+    }
+
+    figcaption {
+      @apply text-muted-foreground mt-3 text-[0.9375rem] leading-normal;
+    }
+
+    table {
+      @apply text-foreground my-0 text-base tabular-nums;
+
+      th {
+        @apply border-border text-foreground border-b px-0 py-2 pe-4 font-semibold;
+      }
+
+      td {
+        @apply border-border border-b px-0 py-2.5 pe-4;
+      }
+
+      :is(th, td)[align="right"] {
+        text-align: right;
+      }
+
+      :is(th, td)[align="center"] {
+        text-align: center;
+      }
+    }
+
+    .table-wrapper {
+      @apply my-8 overflow-x-auto;
+    }
+
+    :not(pre) > code {
+      @apply bg-muted text-foreground rounded px-1.5 py-0.5 text-[0.875em] font-normal wrap-break-word before:content-none after:content-none;
+    }
+
+    blockquote {
+      @apply border-border text-muted-foreground font-normal not-italic;
+    }
+  }
+
+  /* ===== Code blocks: one bar with the file name, then the code ===== */
+  .code-block {
+    @apply bg-surface border-border my-8 overflow-hidden rounded-xl border;
+
+    .code-bar {
+      @apply border-border text-muted-foreground flex min-h-11 items-center justify-between gap-4 border-b ps-4 pe-2 font-mono text-[0.8125rem];
+    }
+
+    .copy-code {
+      @apply hover:bg-muted hover:text-foreground font-app min-h-8 rounded-md px-3 text-[0.8125rem] font-medium;
+    }
+
+    .astro-code {
+      @apply m-0 overflow-x-auto rounded-none bg-transparent px-4 py-4 text-[0.875rem] leading-[1.65] focus-visible:-outline-offset-2;
+    }
+
+    code {
+      @apply bg-transparent p-0 text-[1em] before:content-none after:content-none;
+    }
+  }
+
+  .astro-code {
+    @apply text-(--shiki-light) [&_span]:text-(--shiki-light);
+  }
+
+  html[data-theme="dark"] .astro-code {
+    @apply text-(--shiki-dark) [&_span]:text-(--shiki-dark);
+  }
+
+  /* Shiki transformers: https://shiki.style/packages/transformers */
+  .astro-code {
+    .line.diff.add {
+      @apply relative inline-block w-full bg-green-400/20 before:absolute before:-left-3 before:text-green-600 before:content-['+'];
+    }
+    .line.diff.remove {
+      @apply relative inline-block w-full bg-red-500/20 before:absolute before:-left-3 before:text-red-600 before:content-['-'];
+    }
+    .line.highlighted {
+      @apply bg-muted inline-block w-full;
+    }
+    .highlighted-word {
+      @apply border-border rounded-sm border px-0.5 py-px;
+    }
+  }
+}

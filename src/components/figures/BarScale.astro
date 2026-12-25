@@ -1,0 +1,156 @@
+---
+// Example month, not real activity. The peak is the day the slider changes.
+const DAYS = [
+  4, 7, 0, 0, 9, 12, 6, 3, 8, 0, 0, 11, 5, 100, 9, 2, 0, 0, 6, 10, 13, 4, 7, 0,
+  0, 8, 12, 5, 9, 3,
+];
+---
+
+<figure class="bar-scale not-prose" data-days={JSON.stringify(DAYS)}>
+  <div class="bg-surface border-border rounded-xl border p-5 sm:p-6">
+    <div class="wave" aria-hidden="true">
+      {DAYS.map(() => <span />)}
+    </div>
+
+    <p class="result" aria-live="polite"></p>
+
+    <div class="controls">
+      <label class="peak">
+        <span>Busiest day: <output>100</output> contributions</span>
+        <input type="range" min="15" max="150" step="5" value="100" />
+      </label>
+      <fieldset>
+        <legend>Scale</legend>
+        <label>
+          <input type="radio" name="bar-scale" value="linear" checked /> Linear
+        </label>
+        <label>
+          <input type="radio" name="bar-scale" value="log" /> Log
+        </label>
+      </fieldset>
+    </div>
+  </div>
+  <figcaption class="text-muted-foreground mt-3 text-[0.9375rem]">
+    An example month run through the same height formula. The script uses the
+    linear scale. The log scale is here for comparison.
+  </figcaption>
+</figure>
+
+<script>
+  const HALF_HEIGHT = 19; // WAVE_MAX / 2 in on_air.py
+
+  /** Rounds halves to even, as Python does. */
+  const round = (n: number) => {
+    const floor = Math.floor(n);
+    if (n - floor !== 0.5) return Math.round(n);
+    return floor % 2 === 0 ? floor : floor + 1;
+  };
+
+  function init() {
+    for (const figure of document.querySelectorAll<HTMLElement>(".bar-scale")) {
+      const days: number[] = JSON.parse(figure.dataset.days ?? "[]");
+      const busiest = days.indexOf(Math.max(...days));
+      const bars = [...figure.querySelectorAll<HTMLElement>(".wave span")];
+      const slider = figure.querySelector<HTMLInputElement>("[type=range]")!;
+      const output = figure.querySelector("output")!;
+      const result = figure.querySelector(".result")!;
+
+      const draw = () => {
+        const peak = Number(slider.value);
+        const log =
+          figure.querySelector<HTMLInputElement>("[value=log]")!.checked;
+        const share = (count: number) =>
+          log ? Math.log1p(count) / Math.log1p(peak) : count / peak;
+        const heights = days
+          .map((count, i) => (i === busiest ? peak : count))
+          .map(count =>
+            count === 0 ? 0 : Math.max(2, round(share(count) * HALF_HEIGHT))
+          );
+
+        bars.forEach((bar, i) => {
+          bar.style.transform = `scaleY(${heights[i] / HALF_HEIGHT})`;
+        });
+        const active = heights.filter(height => height > 0).length;
+        const flat = heights.filter(height => height === 2).length;
+        output.textContent = String(peak);
+        result.textContent = `${flat} of ${active} active days are drawn at the 2px minimum.`;
+      };
+
+      figure.addEventListener("input", draw);
+      draw();
+    }
+  }
+
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .bar-scale {
+    margin-block: 2.5rem;
+    line-height: 1.5;
+  }
+  .wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 8rem;
+    background: linear-gradient(var(--color-border), var(--color-border))
+      center / 100% 1px no-repeat;
+  }
+  .wave span {
+    flex: 1;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleY(0);
+    transition: transform 150ms ease-out;
+  }
+  .result {
+    margin-block: 1rem 1.25rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.5rem;
+    font-size: 0.9375rem;
+  }
+  .peak {
+    flex: 1 1 16rem;
+  }
+  .peak input {
+    display: block;
+    width: 100%;
+    height: 2.25rem;
+    accent-color: var(--color-accent);
+  }
+  output {
+    font-weight: 600;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    column-gap: 1.25rem;
+  }
+  legend {
+    float: left;
+    width: 100%;
+  }
+  fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+  }
+  fieldset input {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wave span {
+      transition: none;
+    }
+  }
+</style>

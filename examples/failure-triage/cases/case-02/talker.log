@@ -1,0 +1,13 @@
+10:07:41.289 I reg: REGISTER sent
+10:07:41.333 I reg: 200 OK expires=3600 date=10:07:41.327
+10:07:42.989 I call: INVITE sent audio pt=104 port=40010
+10:07:43.084 I call: established
+10:07:44.003 W gc: paused 127 ms
+10:07:44.190 W main: skipped 54 frames
+10:07:44.989 I ptt: key down
+10:07:45.022 I floor: REQUEST sent attempt=1
+10:07:45.072 I floor: GRANTED
+10:07:45.101 I audio: capture state=RECORDING
+10:07:45.101 I audio: first packet sent seq=1
+10:07:47.989 I ptt: key up
+10:07:47.989 I floor: RELEASE sent

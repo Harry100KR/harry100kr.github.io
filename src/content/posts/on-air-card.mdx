@@ -1,0 +1,173 @@
+---
+title: "Drawing my GitHub activity as a push-to-talk waveform"
+description: "A 166-line Python script draws the card and GitHub Actions refreshes it every day. The first run I scheduled for 06:17 Seoul time started at 10:20."
+pubDatetime: 2026-12-25T06:00:00Z
+featured: false
+figure: schedule-delay
+tags:
+  - github-actions
+  - python
+  - svg
+summary:
+  - "GitHub started my first scheduled run 4 hours 3 minutes late. The run itself took 23 seconds."
+  - "If the API returns bad data, the script stops before it writes a file, so yesterday's card stays up."
+  - "One very busy day flattens the rest of the waveform. I kept the linear scale anyway."
+evidence:
+  - title: "on_air.py"
+    url: "https://github.com/Harry100KR/Harry100KR/blob/4126ac4ff3f8554f339d7d796c564cf824f6e357/scripts/on_air.py"
+    shows: "The script, at the commit this post describes."
+  - title: "The scheduled run on December 25"
+    url: "https://github.com/Harry100KR/Harry100KR/actions/runs/51700905980"
+    shows: "Started at 01:20:50 UTC, which is 10:20:50 in Seoul."
+  - title: "GitHub Docs: the schedule event"
+    url: "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule"
+    shows: "Delays under high load, dropped jobs and the 60-day rule."
+  - title: "GitHub Docs: GITHUB_TOKEN"
+    url: "https://docs.github.com/en/actions/concepts/security/github_token"
+    shows: "Why the bot's own commit does not start another run."
+---
+
+import BarScale from "@/components/figures/BarScale.astro";
+import ScheduleDelay from "@/components/figures/ScheduleDelay.astro";
+
+My GitHub profile has a card that draws my last 30 days of activity as a voice waveform on a two-way radio. I come from push-to-talk apps, so the activity graph looks like a call.
+
+<figure>
+  <img
+    src="/images/on-air/card-light.svg"
+    width="344"
+    height="84"
+    class="w-full dark:hidden"
+    alt="A yellow two-way radio next to 30 days of activity drawn as waveform bars, 532 contributions in total"
+  />
+  <img
+    src="/images/on-air/card-dark.svg"
+    width="344"
+    height="84"
+    class="hidden w-full dark:block"
+    alt="A yellow two-way radio next to 30 days of activity drawn as waveform bars, 532 contributions in total"
+  />
+  <figcaption>
+    The card as drawn on December 25, 2026. Each bar is one day.
+  </figcaption>
+</figure>
+
+## How the card gets drawn
+
+Once a day, a GitHub Actions workflow runs one Python script. The script does three things:
+
+1. It fetches daily contribution counts from the GitHub GraphQL API.
+2. It keeps the latest 30 days and checks them.
+3. It builds two SVG files, one for light mode and one for dark mode.
+
+The script is 166 lines and uses only the Python standard library. It runs unattended, so I wanted no install step. A package registry outage or a new library version can't break a script that installs nothing.
+
+The lettering is drawn by hand too. A README loads an SVG as an image, and an SVG loaded that way can't fetch an external font. The script stores each letter as rows of zeros and ones and draws a square wherever there is a one.
+
+```python file="scripts/on_air.py"
+GLYPHS = {
+    "A": "01110 10001 11111 10001 10001",
+    "B": "11110 10001 11110 10001 11110",
+    # ...
+}
+```
+
+## The schedule was four hours late
+
+The cron expression is in UTC. 21:17 UTC is 06:17 the next morning in Seoul.
+
+```yaml file=".github/workflows/on-air.yml"
+on:
+  schedule:
+    - cron: "17 21 * * *" # 06:17 in Seoul
+```
+
+I avoided the top of the hour on purpose. GitHub's documentation says scheduled runs [can be delayed under high load, and that the start of every hour is a busy time](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). It was late anyway.
+
+<figure>
+  <ScheduleDelay />
+  <figcaption>
+    The first scheduled run, December 25, 2026, Seoul time. The run took 23
+    seconds, so its mark is drawn wider than scale.
+  </figcaption>
+</figure>
+
+I have only one scheduled run so far, so I can't say whether this delay is typical.
+
+### When a late run matters
+
+A profile card can be four hours late. A nightly device test that has to finish before people start work can't. For a job like that, I would do one of two things:
+
+- Trigger it from a separate scheduler through `workflow_dispatch`.
+- Raise an alert when no result has arrived by a set time.
+
+The same documentation page lists two more limits. Queued jobs may be dropped if the load is high enough. In a public repository, scheduled workflows are also disabled after 60 days without repository activity.
+
+## What the bar heights hide
+
+The busiest day gets the full height and every other day scales against it. Any day with activity gets at least 2 pixels, which keeps it distinct from a day off.
+
+```python file="scripts/on_air.py"
+def bar_height(count, peak):
+    return 0 if count == 0 else max(2, round(count / peak * WAVE_MAX / 2))
+```
+
+One unusually busy day flattens the rest. With a peak of 100, a day with 1 contribution and a day with 13 are drawn at the same height. Move the slider left and the other days come back.
+
+<BarScale />
+
+A log scale brings back the small differences, but it also shrinks the gap between a busy day and an ordinary one. This card is there to give an impression, so I kept the linear scale.
+
+## A bad response never replaces a good card
+
+If the API returns too few days, a script that overwrites files can put a broken card on my profile. This check runs first:
+
+```python file="scripts/on_air.py"
+def window(days, size=DAYS):
+    recent = days[-size:]
+    if len(recent) < size:
+        raise ValueError(f"expected {size} days, got {len(recent)}")
+    if not any(count for _, count in recent):
+        raise ValueError("no contributions in the window")
+    return recent
+```
+
+A short window or a window of zeros raises an error. The script exits with code 1 before it touches a file, so the commit step never runs and yesterday's card stays up.
+
+One of the seven tests covers this. It writes `old` into an existing card, feeds the script 30 days of zeros, and checks that the file still says `old`.
+
+There is a cost. If I really do take 30 days off, the workflow will fail every day and the card will stay frozen. I prefer that to publishing an empty one.
+
+## Write access for one job
+
+The workflow drops all permissions at the top and gives write access only to the job that commits the card.
+
+```yaml file=".github/workflows/on-air.yml"
+permissions: {}
+
+jobs:
+  test:
+    permissions:
+      contents: read
+  draw:
+    needs: test
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write # commits the two SVG files, nothing else
+```
+
+Pull requests run the tests and skip `draw`. The only action the workflow uses is `actions/checkout`, pinned to a commit SHA because a tag can be moved to a different commit later.
+
+The bot's own commit doesn't start the workflow again. A push made with `GITHUB_TOKEN` [does not create a new workflow run](https://docs.github.com/en/actions/concepts/security/github_token). The `push` trigger also leaves out `assets/`, so switching to another token wouldn't cause a loop either.
+
+## Run the tests yourself
+
+The seven tests need Python and no token. They pass on Python 3.12.
+
+```bash
+git clone https://github.com/Harry100KR/Harry100KR.git
+cd Harry100KR
+python3 -m unittest discover -s tests -v
+```
+
+Once a month of scheduled runs has built up, I'll collect the actual delays and add them here.

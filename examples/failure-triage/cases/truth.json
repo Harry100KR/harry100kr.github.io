@@ -1,0 +1,142 @@
+{
+  "case-01": {
+    "cause": "media_config",
+    "variant": 1,
+    "symptom": "silent"
+  },
+  "case-02": {
+    "cause": "test_clock",
+    "variant": 0,
+    "symptom": "late"
+  },
+  "case-03": {
+    "cause": "leftover_state",
+    "variant": 3,
+    "symptom": "late"
+  },
+  "case-04": {
+    "cause": "network",
+    "variant": 2,
+    "symptom": "late"
+  },
+  "case-05": {
+    "cause": "server",
+    "variant": 1,
+    "symptom": "late"
+  },
+  "case-06": {
+    "cause": "talker_app",
+    "variant": 0,
+    "symptom": "late"
+  },
+  "case-07": {
+    "cause": "test_clock",
+    "variant": 3,
+    "symptom": "late"
+  },
+  "case-08": {
+    "cause": "listener_app",
+    "variant": 2,
+    "symptom": "late"
+  },
+  "case-09": {
+    "cause": "leftover_state",
+    "variant": 1,
+    "symptom": "late"
+  },
+  "case-10": {
+    "cause": "network",
+    "variant": 0,
+    "symptom": "late"
+  },
+  "case-11": {
+    "cause": "talker_app",
+    "variant": 3,
+    "symptom": "silent"
+  },
+  "case-12": {
+    "cause": "media_config",
+    "variant": 2,
+    "symptom": "silent"
+  },
+  "case-13": {
+    "cause": "test_clock",
+    "variant": 1,
+    "symptom": "late"
+  },
+  "case-14": {
+    "cause": "listener_app",
+    "variant": 0,
+    "symptom": "late"
+  },
+  "case-15": {
+    "cause": "network",
+    "variant": 3,
+    "symptom": "silent"
+  },
+  "case-16": {
+    "cause": "server",
+    "variant": 2,
+    "symptom": "late"
+  },
+  "case-17": {
+    "cause": "talker_app",
+    "variant": 1,
+    "symptom": "late"
+  },
+  "case-18": {
+    "cause": "media_config",
+    "variant": 0,
+    "symptom": "silent"
+  },
+  "case-19": {
+    "cause": "listener_app",
+    "variant": 3,
+    "symptom": "silent"
+  },
+  "case-20": {
+    "cause": "leftover_state",
+    "variant": 2,
+    "symptom": "late"
+  },
+  "case-21": {
+    "cause": "network",
+    "variant": 1,
+    "symptom": "late"
+  },
+  "case-22": {
+    "cause": "server",
+    "variant": 0,
+    "symptom": "late"
+  },
+  "case-23": {
+    "cause": "media_config",
+    "variant": 3,
+    "symptom": "silent"
+  },
+  "case-24": {
+    "cause": "test_clock",
+    "variant": 2,
+    "symptom": "late"
+  },
+  "case-25": {
+    "cause": "listener_app",
+    "variant": 1,
+    "symptom": "late"
+  },
+  "case-26": {
+    "cause": "leftover_state",
+    "variant": 0,
+    "symptom": "late"
+  },
+  "case-27": {
+    "cause": "server",
+    "variant": 3,
+    "symptom": "late"
+  },
+  "case-28": {
+    "cause": "talker_app",
+    "variant": 2,
+    "symptom": "late"
+  }
+}
