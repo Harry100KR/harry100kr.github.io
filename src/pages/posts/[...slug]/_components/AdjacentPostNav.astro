@@ -19,32 +19,30 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 ---
 
-{
-  (prevPost || nextPost) && (
-    <nav
-      data-pagefind-ignore
-      aria-label="More posts"
-      class="mt-12 grid gap-8 sm:grid-cols-2"
-    >
-      {[
-        { post: prevPost, label: t.post.previousPost },
-        { post: nextPost, label: t.post.nextPost },
-      ].map(
-        ({ post, label }) =>
-          post && (
-            <a
-              href={getPostUrl(post.id, post.filePath, locale)}
-              class="hover:text-accent"
-            >
-              <span class="text-muted-foreground block text-[0.9375rem]">
-                {label}
-              </span>
-              <span class="mt-1 block text-lg leading-snug font-semibold">
-                {post.title}
-              </span>
-            </a>
-          )
-      )}
-    </nav>
-  )
-}
+{(prevPost || nextPost) && (
+  <nav
+    data-pagefind-ignore
+    aria-label="More posts"
+    class="mt-12 grid gap-8 sm:grid-cols-2"
+  >
+    {[
+      { post: prevPost, label: t.post.previousPost },
+      { post: nextPost, label: t.post.nextPost },
+    ].map(
+      ({ post, label }) =>
+        post && (
+          <a
+            href={getPostUrl(post.id, post.filePath, locale)}
+            class="hover:text-accent"
+          >
+            <span class="text-muted-foreground block text-[0.9375rem]">
+              {label}
+            </span>
+            <span class="mt-1 block text-lg leading-snug font-semibold">
+              {post.title}
+            </span>
+          </a>
+        )
+    )}
+  </nav>
+)}

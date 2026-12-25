@@ -91,65 +91,59 @@ const levels = [
 <div class="explorer">
   <fieldset>
     <legend>Evidence</legend>
-    {
-      levels.map((level, i) => (
-        <label>
-          <input
-            type="radio"
-            name="case-evidence"
-            value={level.key}
-            checked={i === 0}
-          />
-          {level.name}
-        </label>
-      ))
-    }
+    {levels.map((level, i) => (
+      <label>
+        <input
+          type="radio"
+          name="case-evidence"
+          value={level.key}
+          checked={i === 0}
+        />
+        {level.name}
+      </label>
+    ))}
   </fieldset>
-  {
-    levels.map(level => (
-      <div class="panel" data-level={level.key}>
-        {level.logs.map(({ title, text }) => (
-          <div>
-            <p class="title">{title}</p>
-            <pre
-              tabindex="0"
-              aria-label={`${title} lines`}
-              set:text={text.join("\n")}
-            />
-          </div>
-        ))}
-        <details>
-          <summary>What the models answered</summary>{" "}
-          <table>
-            <thead>
+  {levels.map(level => (
+    <div class="panel" data-level={level.key}>
+      {level.logs.map(({ title, text }) => (
+        <div>
+          <p class="title">{title}</p>
+          <pre
+            tabindex="0"
+            aria-label={`${title} lines`}
+            set:text={text.join("\n")}
+          />
+        </div>
+      ))}
+      <details>
+        <summary>What the models answered</summary>{" "}
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Answer</th>
+              <th scope="col">Must pick a cause</th>
+              <th scope="col">May say unsure</th>
+            </tr>
+          </thead>
+          <tbody>
+            {answers(level.key).map(({ name, cells }) => (
               <tr>
-                <th scope="col">Answer</th>
-                <th scope="col">Must pick a cause</th>
-                <th scope="col">May say unsure</th>
+                <th scope="row">{name}</th>
+                {cells.map(({ cause, confidence }) => (
+                  <td>
+                    {names[cause]}{" "}
+                    <span class={verdict(cause)}>
+                      {[verdict(cause), confidence].filter(Boolean).join(", ")}
+                    </span>
+                  </td>
+                ))}
               </tr>
-            </thead>
-            <tbody>
-              {answers(level.key).map(({ name, cells }) => (
-                <tr>
-                  <th scope="row">{name}</th>
-                  {cells.map(({ cause, confidence }) => (
-                    <td>
-                      {names[cause]}{" "}
-                      <span class={verdict(cause)}>
-                        {[verdict(cause), confidence]
-                          .filter(Boolean)
-                          .join(", ")}
-                      </span>
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </details>
-      </div>
-    ))
-  }
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </div>
+  ))}
 </div>
 
 <style>

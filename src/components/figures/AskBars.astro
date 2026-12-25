@@ -62,32 +62,37 @@ const label = rows
 
 <div class="ask" role="img" aria-label={`Answers out of 28. ${label}.`}>
   <p class="legend">
-    <span><i class="right"></i>right</span>
-    <span><i class="wrong"></i>wrong</span>
-    <span
-      ><i class="right open"></i><i class="wrong open"></i>marked not settled</span
-    >
-    <span><i class="unsure"></i>no answer</span>
+    <span>
+      <i class="right"></i>right
+    </span>
+    <span>
+      <i class="wrong"></i>wrong
+    </span>
+    <span>
+      <i class="right open"></i>
+      <i class="wrong open"></i>marked not settled
+    </span>
+    <span>
+      <i class="unsure"></i>no answer
+    </span>
   </p>
-  {
-    rows.map(row => (
-      <div>
-        <p class="name">{row.name}</p>
-        {row.bars.map(bar => (
-          <div class="row">
-            <span class="model">{bar.name}</span>
-            <span class="bar">
-              {bar.parts.map(part => (
-                <b class={part.kind} style={{ flexGrow: part.n }}>
-                  <span>{part.n}</span>
-                </b>
-              ))}
-            </span>
-          </div>
-        ))}
-      </div>
-    ))
-  }
+  {rows.map(row => (
+    <div>
+      <p class="name">{row.name}</p>
+      {row.bars.map(bar => (
+        <div class="row">
+          <span class="model">{bar.name}</span>
+          <span class="bar">
+            {bar.parts.map(part => (
+              <b class={part.kind} style={{ flexGrow: part.n }}>
+                <span>{part.n}</span>
+              </b>
+            ))}
+          </span>
+        </div>
+      ))}
+    </div>
+  ))}
 </div>
 
 <style>

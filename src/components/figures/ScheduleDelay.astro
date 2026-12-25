@@ -21,16 +21,24 @@ const hours = ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00"];
   style={{ "--planned": planned, "--started": started }}
 >
   <div class="labels">
-    <p class="planned"><strong>06:17</strong> scheduled</p>
-    <p class="started"><strong>10:20</strong> started</p>
+    <p class="planned">
+      <strong>06:17</strong> scheduled
+    </p>
+    <p class="started">
+      <strong>10:20</strong> started
+    </p>
   </div>
   <div class="track">
-    {hours.map(hour => <span class="gridline" style={{ left: at(hour) }} />)}
+    {hours.map(hour => (
+      <span class="gridline" style={{ left: at(hour) }} />
+    ))}
     <div class="wait">4 h 3 min waiting</div>
     <span class="run"></span>
   </div>
   <div class="axis">
-    {hours.map(hour => <span style={{ left: at(hour) }}>{hour}</span>)}
+    {hours.map(hour => (
+      <span style={{ left: at(hour) }}>{hour}</span>
+    ))}
   </div>
 </div>
 

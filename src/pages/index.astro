@@ -59,73 +59,65 @@ const subjects = [
   <Header />
   <main id="main-content" class="app-layout pb-20">
     <section class="pt-10 pb-12 sm:pt-20 sm:pb-20">
-      <h1
-        class="text-[2.75rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl lg:text-7xl"
-      >
+      <h1 class="text-[2.75rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl lg:text-7xl">
         Evidence before conclusions
       </h1>
-      <p
-        class="measure text-muted-foreground mt-6 text-lg leading-normal sm:text-xl"
-      >
+      <p class="measure text-muted-foreground mt-6 text-lg leading-normal sm:text-xl">
         I'm Harry, a DevOps engineer working on push-to-talk apps and test
         automation for real Android devices. These are my notes on what failed,
         how I found out why, and what I changed.
       </p>
     </section>
 
-    {
-      lead && (
-        <article
-          class:list={[
-            "border-border grid items-center gap-8 border-t py-10 sm:py-14 lg:gap-16",
-            LeadFigure && "lg:grid-cols-2",
-          ]}
-        >
-          <div>
-            <h2
-              transition:name={toTransitionName(lead.id)}
-              class="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-4xl"
+    {lead && (
+      <article
+        class:list={[
+          "border-border grid items-center gap-8 border-t py-10 sm:py-14 lg:gap-16",
+          LeadFigure && "lg:grid-cols-2",
+        ]}
+      >
+        <div>
+          <h2
+            transition:name={toTransitionName(lead.id)}
+            class="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-4xl"
+          >
+            <a
+              class="hover:text-accent"
+              href={getPostUrl(lead.id, lead.filePath, locale)}
             >
-              <a
-                class="hover:text-accent"
-                href={getPostUrl(lead.id, lead.filePath, locale)}
-              >
-                <PostTitle text={lead.data.title} />
-              </a>
-            </h2>
-            <p class="text-muted-foreground mt-4 mb-5 text-lg leading-normal">
-              {lead.data.description}
-            </p>
-            <PostMeta post={lead} />
-          </div>
-          {LeadFigure && (
-            <div class="bg-surface border-border rounded-xl border px-3 pt-7 pb-5 sm:px-5">
-              <LeadFigure />
-            </div>
-          )}
-        </article>
-      )
-    }
-
-    {
-      recent.length > 0 && (
-        <section aria-labelledby="more-posts" class="pt-6">
-          <h2 id="more-posts" class="mb-6 text-2xl font-semibold">
-            More posts
-          </h2>
-          <ul>
-            {recent.map(post => (
-              <Card {post} heading="h3" />
-            ))}
-          </ul>
-          {rest.length > recent.length && (
-            <a class="text-link" href={getRelativeLocaleUrl(locale, "posts")}>
-              See all {posts.length} posts
+              <PostTitle text={lead.data.title} />
             </a>
-          )}
-        </section>
-      )
-    }
+          </h2>
+          <p class="text-muted-foreground mt-4 mb-5 text-lg leading-normal">
+            {lead.data.description}
+          </p>
+          <PostMeta post={lead} />
+        </div>
+        {LeadFigure && (
+          <div class="bg-surface border-border rounded-xl border px-3 pt-7 pb-5 sm:px-5">
+            <LeadFigure />
+          </div>
+        )}
+      </article>
+    )}
+
+    {recent.length > 0 && (
+      <section aria-labelledby="more-posts" class="pt-6">
+        <h2 id="more-posts" class="mb-6 text-2xl font-semibold">
+          More posts
+        </h2>
+        <ul>
+          {recent.map(post => (
+            <Card {post} heading="h3" />
+          ))}
+        </ul>
+        {rest.length > recent.length && (
+          <a class="text-link" href={getRelativeLocaleUrl(locale, "posts")}>
+            See all {posts.length} posts
+          </a>
+        )}
+      </section>
+    )}
 
     <section
       aria-labelledby="subjects"
@@ -135,14 +127,12 @@ const subjects = [
         What I write about
       </h2>
       <dl class="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          subjects.map(({ name, about }) => (
-            <div>
-              <dt class="text-lg font-semibold">{name}</dt>
-              <dd class="text-muted-foreground mt-1">{about}</dd>
-            </div>
-          ))
-        }
+        {subjects.map(({ name, about }) => (
+          <div>
+            <dt class="text-lg font-semibold">{name}</dt>
+            <dd class="text-muted-foreground mt-1">{about}</dd>
+          </div>
+        ))}
       </dl>
     </section>
   </main>

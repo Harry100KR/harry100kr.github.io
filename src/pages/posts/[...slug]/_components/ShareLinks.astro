@@ -14,15 +14,13 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
   <button type="button" class="text-link py-1" data-copy-link={pageUrl}>
     Copy link
   </button>
-  {
-    config.shareLinks.map(({ name, url }) => (
-      <a
-        class="text-link py-1"
-        href={`${url}${encodeURIComponent(pageUrl)}`}
-        rel="noopener noreferrer"
-      >
-        {labels[name] ?? name}
-      </a>
-    ))
-  }
+  {config.shareLinks.map(({ name, url }) => (
+    <a
+      class="text-link py-1"
+      href={`${url}${encodeURIComponent(pageUrl)}`}
+      rel="noopener noreferrer"
+    >
+      {labels[name] ?? name}
+    </a>
+  ))}
 </div>

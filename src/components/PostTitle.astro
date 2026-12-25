@@ -5,8 +5,6 @@ type Props = { text: string };
 const parts = Astro.props.text.split(/(\S+-\S+)/);
 ---
 
-{
-  parts.map((part, i) =>
-    i % 2 === 1 ? <span class="whitespace-nowrap">{part}</span> : part
-  )
-}
+{parts.map((part, i) =>
+  i % 2 === 1 ? <span class="whitespace-nowrap">{part}</span> : part
+)}

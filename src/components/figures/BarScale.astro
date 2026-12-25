@@ -9,14 +9,18 @@ const DAYS = [
 <figure class="bar-scale not-prose" data-days={JSON.stringify(DAYS)}>
   <div class="bg-surface border-border rounded-xl border p-5 sm:p-6">
     <div class="wave" aria-hidden="true">
-      {DAYS.map(() => <span />)}
+      {DAYS.map(() => (
+        <span />
+      ))}
     </div>
 
     <p class="result" aria-live="polite"></p>
 
     <div class="controls">
       <label class="peak">
-        <span>Busiest day: <output>100</output> contributions</span>
+        <span>
+          Busiest day: <output>100</output> contributions
+        </span>
         <input type="range" min="15" max="150" step="5" value="100" />
       </label>
       <fieldset>

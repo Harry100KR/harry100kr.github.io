@@ -6,13 +6,21 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer class="app-layout mt-auto">
-  <div
-    class="border-border text-muted-foreground flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t py-8 text-[0.9375rem]"
-  >
-    <p>&#169; {currentYear} {config.site.author}</p>
+  <div class="border-border text-muted-foreground flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t py-8 text-[0.9375rem]">
+    <p>
+      &#169; {currentYear} {config.site.author}
+    </p>
     <ul class="flex gap-6">
-      <li><a class="text-link" href={config.site.profile}>GitHub</a></li>
-      <li><a class="text-link" href={getAssetPath("rss.xml")}>RSS</a></li>
+      <li>
+        <a class="text-link" href={config.site.profile}>
+          GitHub
+        </a>
+      </li>
+      <li>
+        <a class="text-link" href={getAssetPath("rss.xml")}>
+          RSS
+        </a>
+      </li>
     </ul>
   </div>
 </footer>
