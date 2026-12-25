@@ -36,36 +36,32 @@ const label = rows
 
 <div class="triage" role="img" aria-label={`Answers out of 28. ${label}.`}>
   <p class="legend">
-    {
-      shown.map(m => (
-        <span>
-          <i class={m} />
-          {m}
-        </span>
-      ))
-    }
+    {shown.map(m => (
+      <span>
+        <i class={m} />
+        {m}
+      </span>
+    ))}
   </p>
-  {
-    rows.map(row => (
-      <div class="level">
-        <p class="name">{row.name}</p>
-        {row.bars.map(bar => (
-          <div class="row">
-            <span class="model">{bar.name}</span>
-            <span class="bar">
-              {shown
-                .filter(m => bar.counts[m] > 0)
-                .map(m => (
-                  <b class={m} style={{ flexGrow: bar.counts[m] }}>
-                    {bar.counts[m] / TOTAL >= 0.07 ? bar.counts[m] : ""}
-                  </b>
-                ))}
-            </span>
-          </div>
-        ))}
-      </div>
-    ))
-  }
+  {rows.map(row => (
+    <div class="level">
+      <p class="name">{row.name}</p>
+      {row.bars.map(bar => (
+        <div class="row">
+          <span class="model">{bar.name}</span>
+          <span class="bar">
+            {shown
+              .filter(m => bar.counts[m] > 0)
+              .map(m => (
+                <b class={m} style={{ flexGrow: bar.counts[m] }}>
+                  {bar.counts[m] / TOTAL >= 0.07 ? bar.counts[m] : ""}
+                </b>
+              ))}
+          </span>
+        </div>
+      ))}
+    </div>
+  ))}
 </div>
 
 <style>

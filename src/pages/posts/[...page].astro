@@ -27,7 +27,9 @@ const t = useTranslations(locale);
 
   <Main pageTitle={t.pages.postsTitle} pageDesc={t.pages.postsDesc}>
     <ul>
-      {page.data.map(post => <Card {post} />)}
+      {page.data.map(post => (
+        <Card {post} />
+      ))}
     </ul>
   </Main>
 

@@ -12,32 +12,30 @@ const label = t.post.tableOfContents;
 const items = buildTocTree(headings);
 ---
 
-{
-  hasToc(headings) && (
-    <>
-      <details
-        class="border-border mb-8 rounded-xl border lg:hidden"
-        data-pagefind-ignore
-      >
-        <summary class="min-h-12 cursor-pointer rounded-xl px-5 py-3 font-medium">
-          {label}
-        </summary>
-        <nav aria-label={label} class="toc px-5 pb-4">
-          <TocList items={items} />
-        </nav>
-      </details>
+{hasToc(headings) && (
+  <>
+    <details
+      class="border-border mb-8 rounded-xl border lg:hidden"
+      data-pagefind-ignore
+    >
+      <summary class="min-h-12 cursor-pointer rounded-xl px-5 py-3 font-medium">
+        {label}
+      </summary>
+      <nav aria-label={label} class="toc px-5 pb-4">
+        <TocList items={items} />
+      </nav>
+    </details>
 
-      <aside class="toc-side max-lg:hidden" data-pagefind-ignore>
-        <nav aria-labelledby="toc-label" class="toc" data-toc-nav>
-          <h2 id="toc-label" class="mb-3 font-semibold">
-            {label}
-          </h2>
-          <TocList items={items} />
-        </nav>
-      </aside>
-    </>
-  )
-}
+    <aside class="toc-side max-lg:hidden" data-pagefind-ignore>
+      <nav aria-labelledby="toc-label" class="toc" data-toc-nav>
+        <h2 id="toc-label" class="mb-3 font-semibold">
+          {label}
+        </h2>
+        <TocList items={items} />
+      </nav>
+    </aside>
+  </>
+)}
 
 <script>
   let cleanup: (() => void) | undefined;

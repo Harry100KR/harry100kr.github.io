@@ -29,9 +29,7 @@ const links = [
   {t.a11y.skipToContent}
 </a>
 
-<header
-  class="app-layout flex flex-wrap items-center gap-x-8 gap-y-1 py-4 sm:py-6"
->
+<header class="app-layout flex flex-wrap items-center gap-x-8 gap-y-1 py-4 sm:py-6">
   <a
     href={getRelativeLocaleUrl(locale, "")}
     class="flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-[-0.015em]"
@@ -51,50 +49,44 @@ const links = [
     class="order-last -mx-2 basis-full sm:order-none sm:ms-auto sm:me-0 sm:basis-auto"
   >
     <ul class="flex">
-      {
-        links.map(({ path, label }) => (
-          <li>
-            <a
-              href={getRelativeLocaleUrl(locale, path)}
-              aria-current={section === path ? "page" : undefined}
-              class="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:decoration-accent flex min-h-11 items-center px-2 underline-offset-8 aria-[current=page]:font-medium aria-[current=page]:underline aria-[current=page]:decoration-2 sm:px-3"
-            >
-              {label}
-            </a>
-          </li>
-        ))
-      }
+      {links.map(({ path, label }) => (
+        <li>
+          <a
+            href={getRelativeLocaleUrl(locale, path)}
+            aria-current={section === path ? "page" : undefined}
+            class="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:decoration-accent flex min-h-11 items-center px-2 underline-offset-8 aria-[current=page]:font-medium aria-[current=page]:underline aria-[current=page]:decoration-2 sm:px-3"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
 
   <div class="-me-2.5 flex max-sm:ms-auto">
-    {
-      features.search !== false && (
-        <a
-          href={getRelativeLocaleUrl(locale, "search")}
-          class="hover:text-accent grid size-11 place-items-center"
-          aria-label={t.nav.search}
-          title={t.nav.search}
-          aria-current={section === "search" ? "page" : undefined}
-        >
-          <IconSearch class="size-5" />
-        </a>
-      )
-    }
-    {
-      features.lightAndDarkMode && (
-        <button
-          id="theme-btn"
-          type="button"
-          class="hover:text-accent grid size-11 place-items-center"
-          title={t.a11y.toggleTheme}
-          aria-label="auto"
-          aria-live="polite"
-        >
-          <IconMoon class="size-5 dark:hidden" />
-          <IconSunHigh class="hidden size-5 dark:block" />
-        </button>
-      )
-    }
+    {features.search !== false && (
+      <a
+        href={getRelativeLocaleUrl(locale, "search")}
+        class="hover:text-accent grid size-11 place-items-center"
+        aria-label={t.nav.search}
+        title={t.nav.search}
+        aria-current={section === "search" ? "page" : undefined}
+      >
+        <IconSearch class="size-5" />
+      </a>
+    )}
+    {features.lightAndDarkMode && (
+      <button
+        id="theme-btn"
+        type="button"
+        class="hover:text-accent grid size-11 place-items-center"
+        title={t.a11y.toggleTheme}
+        aria-label="auto"
+        aria-live="polite"
+      >
+        <IconMoon class="size-5 dark:hidden" />
+        <IconSunHigh class="hidden size-5 dark:block" />
+      </button>
+    )}
   </div>
 </header>

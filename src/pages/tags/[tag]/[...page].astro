@@ -44,7 +44,9 @@ const t = useTranslations(locale);
     pageDesc={`${page.total} ${page.total === 1 ? "post" : "posts"} with this tag`}
   >
     <ul>
-      {page.data.map(post => <Card {post} />)}
+      {page.data.map(post => (
+        <Card {post} />
+      ))}
     </ul>
   </Main>
 

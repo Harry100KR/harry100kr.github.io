@@ -13,10 +13,8 @@ const { editPost } = config.features;
 const t = useTranslations(Astro.currentLocale);
 ---
 
-{
-  editPost.enabled && !hideEditPost && (
-    <a class="text-link py-1" href={`${editPost.url}${post.filePath}`}>
-      {t.post.editPage}
-    </a>
-  )
-}
+{editPost.enabled && !hideEditPost && (
+  <a class="text-link py-1" href={`${editPost.url}${post.filePath}`}>
+    {t.post.editPage}
+  </a>
+)}

@@ -26,6 +26,7 @@ const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
 
 <span class="whitespace-nowrap">
   {isModified && t.post.updatedAt}
-  <time datetime={datetime.toISOString()}>{datetime.format("MMM D, YYYY")}</time
-  >
+  <time datetime={datetime.toISOString()}>
+    {datetime.format("MMM D, YYYY")}
+  </time>
 </span>
