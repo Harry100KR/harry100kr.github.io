@@ -1,0 +1,56 @@
+[
+  {
+    "in": "module",
+    "change": "since: int = 0 -> since: int = 1",
+    "kind": "same",
+    "why": "since is always overwritten in _grant before anything reads it"
+  },
+  {
+    "in": "__init__",
+    "change": "def __init__(self, max_talk=30000, queue_limit=2): -> def __init__(self, max_talk=30001, queue_limit=2):",
+    "kind": "gap",
+    "why": "every test passes its own max_talk"
+  },
+  {
+    "in": "__init__",
+    "change": "def __init__(self, max_talk=30000, queue_limit=2): -> def __init__(self, max_talk=30000, queue_limit=3):",
+    "kind": "gap",
+    "why": "every test passes its own queue_limit"
+  },
+  {
+    "in": "request",
+    "change": "def request(self, user, now, priority=0): -> def request(self, user, now, priority=1):",
+    "kind": "gap",
+    "why": "tests use the default priority or 3 and 5, never an explicit 0 or 1 against a default"
+  },
+  {
+    "in": "request",
+    "change": "self._expire(now) -> pass",
+    "kind": "gap",
+    "why": "no test sends a request after the talk time has run out"
+  },
+  {
+    "in": "request",
+    "change": "self._leave_queue(user) -> pass",
+    "kind": "gap",
+    "why": "no test has a waiting user come back with a higher priority"
+  },
+  {
+    "in": "release",
+    "change": "self._expire(now) -> pass",
+    "kind": "gap",
+    "why": "no test releases after the talk time has run out"
+  },
+  {
+    "in": "remaining",
+    "change": "self._expire(now) -> pass",
+    "kind": "gap",
+    "why": "no test reads the remaining time after it has run out"
+  },
+  {
+    "in": "remaining",
+    "change": "return self.max_talk - (now - self.holder.since) -> return self.max_talk - (now + self.holder.since)",
+    "kind": "gap",
+    "why": "the only test of the remaining time starts at 0, where plus and minus agree"
+  }
+]

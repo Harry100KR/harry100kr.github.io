@@ -1,0 +1,108 @@
+---
+// Counts come straight from the experiment, so the figure cannot drift from the data.
+import report from "../../../examples/mutation-predictions/gates.json";
+
+const all = report.all_pairs;
+const total = all.with_a_loss;
+const rows = [
+  { name: "Mutation score of at least 75%", n: all.loss_noticed_by_threshold },
+  { name: "No drop in the mutation score", n: all.loss_noticed_by_ratchet },
+  { name: "100% branch coverage", n: all.loss_noticed_by_coverage },
+  {
+    name: "Coverage and no drop, together",
+    n: all.loss_noticed_by_coverage_or_ratchet,
+  },
+  { name: "List of expected survivors", n: all.loss_noticed_by_list },
+];
+const label = rows.map(row => `${row.name}: ${row.n} noticed`).join(". ");
+---
+
+<div
+  class="gates"
+  role="img"
+  aria-label={`${total} weakened test suites. ${label}.`}
+>
+  <p class="legend">
+    <span>
+      <i class="noticed" />
+      noticed
+    </span>
+    <span>
+      <i class="missed" />
+      missed
+    </span>
+  </p>
+  {rows.map(row => (
+    <div>
+      <p class="name">{row.name}</p>
+      <span class="bar">
+        <b class="noticed" style={{ flexGrow: row.n }}>
+          {row.n}
+        </b>
+        {row.n < total && (
+          <b class="missed" style={{ flexGrow: total - row.n }}>
+            {total - row.n}
+          </b>
+        )}
+      </span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .gates {
+    display: grid;
+    gap: 0.875rem;
+    padding-inline: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .gates p {
+    margin: 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    color: var(--color-muted-foreground);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .legend i {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 3px;
+  }
+  .name {
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .bar {
+    display: flex;
+    gap: 2px;
+    margin-block-start: 0.375rem;
+  }
+  .bar b {
+    flex-basis: 0;
+    min-width: 0;
+    height: 1.5rem;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-accent-foreground);
+  }
+  .bar b:last-child {
+    border-start-end-radius: 4px;
+    border-end-end-radius: 4px;
+  }
+  .noticed {
+    background: var(--color-mark);
+  }
+  .missed {
+    background: var(--color-accent);
+  }
+</style>

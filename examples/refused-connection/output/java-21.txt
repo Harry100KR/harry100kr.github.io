@@ -1,0 +1,39 @@
+java 21
+
+HttpClient.send, port closed
+  java.net.ConnectException: null
+  java.net.ConnectException: null
+  java.nio.channels.ClosedChannelException: null
+  root cause is ConnectException: false
+  chain has a ConnectException: true
+  reason: could not connect
+
+HttpClient.sendAsync, port closed
+  java.util.concurrent.ExecutionException: java.net.ConnectException
+  java.net.ConnectException: null
+  java.nio.channels.ClosedChannelException: null
+  root cause is ConnectException: false
+  chain has a ConnectException: true
+  reason: could not connect
+
+HttpURLConnection, port closed
+  java.net.ConnectException: Connection refused
+  root cause is ConnectException: true
+  chain has a ConnectException: true
+  reason: could not connect
+
+HttpClient.send, unknown host
+  java.net.ConnectException: null
+  java.net.ConnectException: null
+  java.nio.channels.UnresolvedAddressException: null
+  root cause is ConnectException: false
+  chain has a ConnectException: true
+  reason: unknown host
+
+HttpClient.send, no answer
+  java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+  java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+  java.net.ConnectException: HTTP connect timed out
+  root cause is ConnectException: true
+  chain has a ConnectException: true
+  reason: no answer in time

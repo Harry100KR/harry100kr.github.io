@@ -55,6 +55,9 @@ jobs:
       - run: /tmp/venv/bin/python freeze.py --check
       - run: /tmp/venv/bin/python make_cases.py --check
       - run: /tmp/venv/bin/python -m pytest -q
+      # The mutation example: same frozen files, same verdicts, no unlisted survivor.
+      - run: python3 freeze.py --check && python3 mutate.py --check && python3 gate.py
+        working-directory: examples/mutation-predictions
 
   deploy:
     needs: [build, examples]
