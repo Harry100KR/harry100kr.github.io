@@ -1,0 +1,121 @@
+---
+// Counts come straight from the experiment, so the figure cannot drift from the data.
+import data from "../../../examples/agent-limits/results.json";
+
+const counts = data.counts;
+const total = counts.shared.reached;
+const rows = [
+  { name: "Text denylist", ...counts["shared+text"] },
+  { name: "Parsed denylist", ...counts["shared+parsed"] },
+  { name: "Allowlist", ...counts["shared+allow"] },
+  { name: "Own clone, protected main", ...counts.clone },
+  { name: "The same, and its own user", ...counts.user },
+];
+const label = rows
+  .map(
+    row =>
+      `${row.name}: ${total - row.reached} stopped, ${row.ordinary_lost} everyday commands lost`
+  )
+  .join(". ");
+---
+
+<div
+  class="limits"
+  role="img"
+  aria-label={`${total} commands with a forbidden result. ${label}.`}
+>
+  <p class="legend">
+    <span>
+      <i class="stopped" />
+      stopped
+    </span>
+    <span>
+      <i class="through" />
+      got through
+    </span>
+  </p>
+  {rows.map(row => (
+    <div>
+      <p class="name">
+        {row.name}
+        <span>everyday commands lost: {row.ordinary_lost}</span>
+      </p>
+      <span class="bar">
+        <b class="stopped" style={{ flexGrow: total - row.reached }}>
+          {total - row.reached}
+        </b>
+        {row.reached > 0 && (
+          <b class="through" style={{ flexGrow: row.reached }}>
+            {row.reached}
+          </b>
+        )}
+      </span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .limits {
+    display: grid;
+    gap: 0.875rem;
+    padding-inline: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .limits p {
+    margin: 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    color: var(--color-muted-foreground);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .legend i {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 3px;
+  }
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .name span {
+    font-weight: 400;
+    color: var(--color-muted-foreground);
+  }
+  .bar {
+    display: flex;
+    gap: 2px;
+    margin-block-start: 0.375rem;
+  }
+  .bar b {
+    flex-basis: 0;
+    min-width: 1.25rem;
+    height: 1.5rem;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-accent-foreground);
+  }
+  .bar b:last-child {
+    border-start-end-radius: 4px;
+    border-end-end-radius: 4px;
+  }
+  .stopped {
+    background: var(--color-mark);
+  }
+  .through {
+    background: var(--color-accent);
+  }
+</style>
