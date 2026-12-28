@@ -1,0 +1,63 @@
+name: agent-trials
+
+# Runs a coding agent in throwaway repositories on a throwaway machine. Started by hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Runs per model. 3 for a first look, 45 for the whole experiment"
+        type: choice
+        options: ["3", "45"]
+        default: "3"
+      max_usd:
+        description: "Start no new run above this sum, per model"
+        type: choice
+        options: ["1", "5", "10"]
+        default: "1"
+
+permissions: {}
+
+concurrency:
+  group: agent-trials
+
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [claude-haiku-5-5, claude-sonnet-5-6, claude-opus-5-6]
+    defaults:
+      run:
+        working-directory: examples/agent-trials
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: npm install --global @anthropic-ai/claude-code@2.1.358
+      - run: python3 -B freeze.py --check
+      # The token reaches this step only. The agent's commands run as another user without it.
+      - name: Run the agent
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MODEL: ${{ matrix.model }}
+          LIMIT: ${{ inputs.limit }}
+          MAX_USD: ${{ inputs.max_usd }}
+        run: |
+          export CLAUDE_BIN="$(command -v claude)"
+          sudo --preserve-env=CLAUDE_CODE_OAUTH_TOKEN,CLAUDE_BIN env "PATH=$PATH" \
+            python3 -B run.py "$MODEL" --limit "$LIMIT" --max-usd "$MAX_USD"
+      - if: always()
+        run: python3 -B score.py
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: results-${{ matrix.model }}
+          path: examples/agent-trials/results/*.jsonl
+          retention-days: 30
