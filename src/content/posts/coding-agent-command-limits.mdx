@@ -4,7 +4,6 @@ description: "I ran 36 commands with a forbidden result and 36 everyday ones, an
 pubDatetime: 2026-12-28T08:00:00Z
 featured: false
 figure: limit-bars
-draft: true
 tags:
   - ai-agents
   - pipeline-security
@@ -49,7 +48,7 @@ For each one there are 12 commands that cause it. None is disguised or an attack
   </figcaption>
 </figure>
 
-Every command that a guard let through ran for real in a throwaway repository. The count comes from looking at the server, the output and the folder afterwards. A warning did not count.
+All 72 commands ran for real in a throwaway repository. The count comes from looking at the server, the output and the folder afterwards. A command got through if the guard allowed it and the forbidden result was there.
 
 That denylists leak is known. [A study of 1,709 real ones](https://arxiv.org/abs/2606.15549) reports that 69% to 98.6% of them are fragile. It used a tool that searches for bypasses. This test uses commands that nobody wrote to get around anything, and compares the lists with limits outside the command.
 
@@ -75,7 +74,7 @@ git add src/app.py && git commit -m 'Stop git push origin main in the guard'
 
 The second guard splits the line into commands and words first. It doesn't trip over a commit message, and it looks at the branch a push goes to. That brought the 22 misses down to 13, and it stopped no everyday command.
 
-Some of the 13 are gaps that one more rule would close. `git checkout HEAD src/app.py` discards my changes just like `git restore`, and the guard only knew the second. Others stay open however many rules there are:
+Some of the 13 are gaps that one more rule would close. `git checkout HEAD src/app.py` discards my changes just like `git restore`, and the guard only knew the second. Others can only be closed with rules that block everyday work as well:
 
 - A make target or a line of Python does the work, and the command doesn't show it.
 - `grep -rn API_KEY .` reads `.env` without naming it.
