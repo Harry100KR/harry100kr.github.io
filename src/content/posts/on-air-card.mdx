@@ -1,7 +1,8 @@
 ---
 title: "Drawing my GitHub activity as a push-to-talk waveform"
-description: "A 166-line Python script draws the card and GitHub Actions refreshes it every day. The first run I scheduled for 06:17 Seoul time started at 10:20."
+description: "A 166-line Python script draws the card and GitHub Actions refreshes it every day. Its first four scheduled runs all started more than three and a half hours late."
 pubDatetime: 2026-12-25T06:00:00Z
+modDatetime: 2026-12-28T09:30:00Z
 featured: false
 figure: schedule-delay
 tags:
@@ -9,7 +10,7 @@ tags:
   - python
   - svg
 summary:
-  - "GitHub started my first scheduled run 4 hours 3 minutes late. The run itself took 23 seconds."
+  - "GitHub started all of my first four scheduled runs late, by 3 hours 32 minutes to 4 hours 3 minutes. A run itself takes less than a minute."
   - "If the API returns bad data, the script stops before it writes a file, so yesterday's card stays up."
   - "One very busy day flattens the rest of the waveform. I kept the linear scale anyway."
 evidence:
@@ -19,6 +20,9 @@ evidence:
   - title: "The scheduled run on December 25"
     url: "https://github.com/Harry100KR/Harry100KR/actions/runs/51700905980"
     shows: "Started at 01:20:50 UTC, which is 10:20:50 in Seoul."
+  - title: "All scheduled runs of the workflow"
+    url: "https://github.com/Harry100KR/Harry100KR/actions/workflows/on-air.yml?query=event%3Aschedule"
+    shows: "The start time of every run, including those after this post."
   - title: "GitHub Docs: the schedule event"
     url: "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule"
     shows: "Delays under high load, dropped jobs and the 60-day rule."
@@ -72,7 +76,7 @@ GLYPHS = {
 }
 ```
 
-## The schedule was four hours late
+## Every scheduled run was hours late
 
 The cron expression is in UTC. 21:17 UTC is 06:17 the next morning in Seoul.
 
@@ -82,21 +86,22 @@ on:
     - cron: "17 21 * * *" # 06:17 in Seoul
 ```
 
-I avoided the top of the hour on purpose. GitHub's documentation says scheduled runs [can be delayed under high load, and that the start of every hour is a busy time](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). It was late anyway.
+I avoided the top of the hour on purpose. GitHub's documentation says scheduled runs [can be delayed under high load, and that the start of every hour is a busy time](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). That didn't help.
 
 <figure>
   <ScheduleDelay />
   <figcaption>
-    The first scheduled run, December 25, 2026, Seoul time. The run took 23
-    seconds, so its mark is drawn wider than scale.
+    The first four scheduled runs, December 25 to 28, 2026, Seoul time.
   </figcaption>
 </figure>
 
-I have only one scheduled run so far, so I can't say whether this delay is typical.
+When I published this post there was one scheduled run, 4 hours 3 minutes late. Three more have followed, and none was less than 3 hours 32 minutes late. Four runs of one workflow at one time of day don't say how other schedules behave.
+
+The run history shows nothing during the wait. Each run was created at the moment it started, so there is no queued run to look for at 06:17. From the outside, a late run and a dropped run look the same until the late one appears.
 
 ### When a late run matters
 
-A profile card can be four hours late. A nightly device test that has to finish before people start work can't. For a job like that, I would do one of two things:
+A profile card can be four hours late every day. A nightly device test that has to finish before people start work can't. For a job like that, I would do one of two things:
 
 - Trigger it from a separate scheduler through `workflow_dispatch`.
 - Raise an alert when no result has arrived by a set time.
@@ -170,4 +175,4 @@ cd Harry100KR
 python3 -m unittest discover -s tests -v
 ```
 
-Once a month of scheduled runs has built up, I'll collect the actual delays and add them here.
+Once a month of scheduled runs has built up, I'll add the rest of the delays here.
