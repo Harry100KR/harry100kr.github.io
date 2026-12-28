@@ -1,9 +1,8 @@
 ---
-title: "Java's HttpClient can hide “Connection refused” behind ClosedChannelException"
+title: "Java’s HttpClient can hide “Connection refused” behind ClosedChannelException"
 description: "From Java 17 to 25, a check on the root cause misses a refused connection and mistakes a timeout for one. The cause is a second connection attempt on a closed channel."
 pubDatetime: 2026-12-28T06:30:00Z
 featured: false
-draft: true
 tags:
   - java
   - test-automation

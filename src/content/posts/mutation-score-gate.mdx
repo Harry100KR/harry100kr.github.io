@@ -4,7 +4,6 @@ description: "I took one test out, put another in, and the score did not move. A
 pubDatetime: 2026-12-28T06:00:00Z
 featured: false
 figure: gate-bars
-draft: true
 tags:
   - mutation-testing
   - test-automation
@@ -12,7 +11,7 @@ tags:
 summary:
   - "I weakened a test suite in 60 ways that each let a known bug through. A 75% mutation score gate noticed 14 of them, a gate against any drop in the score noticed 24, and 100% branch coverage noticed 38."
   - "A gate that compares the surviving mutants with a written list fails on all 60 and names the bug. Somebody has to maintain that list."
-  - "Claude wrote the list before the first run and was right about all 46 mutants. The file was small, and it had written the tests too."
+  - "The list came from predictions that Claude made before the first run. It was right about all 46 mutants, but the file was small and it had written the tests too."
 evidence:
   - title: "Code, tests and results"
     url: "https://github.com/Harry100KR/harry100kr.github.io/tree/main/examples/mutation-predictions"
@@ -114,9 +113,9 @@ That it fails on all 60 follows from how it works, since a newly missed mutant i
 
 Existing tools have parts of this. A StrykerJS comment can [disable one mutant and give a reason](https://stryker-mutator.io/docs/stryker-js/disable-mutants/). That mutant leaves the score and stays visible in the report. Google goes further: its system [computes no overall score](https://arxiv.org/abs/2102.11378) and shows reviewers a few surviving mutants on the lines that changed.
 
-## The list was written before the run
+## The predictions came before the run
 
-A list like this can be copied from the first result. This one was written earlier. Claude Opus 5.6 read the code, the tests and the 46 mutants, and wrote down what would happen to each one before any test had run against them:
+A list like this can be copied from the first result. The entries in mine come from predictions made earlier. Claude Opus 5.6 read the code, the tests and the 46 mutants, and wrote down what would happen to each one before any test had run against them:
 
 - 37 would be caught.
 - 8 would survive although a user could notice the change, so a test was missing.
@@ -128,7 +127,7 @@ I checked the two kinds of survivor with random calls against the original and t
 
 The useful part came before the run. The eight reasons, such as "no test sends a request after the talk time has run out", were already a list of missing tests. With those eight tests added, 45 of 46 mutants are caught.
 
-Don't take 46 out of 46 as a typical result. The same model wrote the code, the tests and the predictions, and the file fits on one screen. The repository holds checksums of the frozen files, so you can see that they still match. You can't see from a checksum when the predictions were written.
+Don't take 46 out of 46 as a typical result. The same model wrote the code, the tests and the predictions, and the file has only 72 lines. The repository holds checksums of the frozen files, so you can see that they still match. You can't see from a checksum when the predictions were written.
 
 ## What I would do in a pipeline
 

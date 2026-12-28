@@ -19,7 +19,7 @@ python freeze.py --check   # the frozen files are unchanged
 | `mutate.py` | Makes the mutants and runs the tests against each one |
 | `predictions.json` | What should happen to each mutant, written before the run |
 | `results.json` | The tests that caught each mutant |
-| `survivors.json`, `gate.py` | The list of accepted survivors and the gate that reads it |
+| `survivors.json`, `gate.py` | The accepted survivors, taken from `predictions.json`, and the gate that reads them |
 | `test_gaps.py` | Eight tests written after the run, one for each gap |
 | `gates.json` | The counts used in the post |
 
