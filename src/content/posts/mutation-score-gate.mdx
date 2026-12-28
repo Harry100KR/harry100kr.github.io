@@ -134,7 +134,7 @@ Don't take 46 out of 46 as a typical result. The same model wrote the code, the 
 1. Keep the branch coverage gate. It is cheap and sees lines that a mutation tool can't change.
 2. Compare the names of the surviving mutants with the last accepted run, even if the score is the gate you keep. The names show a swap and the number doesn't.
 3. Ask for a reason with every accepted survivor, and say whether it is a missing test or a change that makes no difference.
-4. When an agent writes the tests, ask it which mutants will survive before the run. A wrong guess shows where its picture of the tests is off.
+4. When an agent writes the tests, ask it which mutants will survive before the run. A wrong guess shows where its picture of the tests is off. What the agent may do in the repository is [a separate question](/posts/coding-agent-command-limits/).
 
 ## What this does not show
 
