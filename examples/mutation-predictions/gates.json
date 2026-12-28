@@ -1,0 +1,194 @@
+{
+  "score": 80.4,
+  "removed": {
+    "test_first_request_is_granted": {
+      "newly_missed": [],
+      "score": 80.4,
+      "coverage": 100.0,
+      "noticed_by": []
+    },
+    "test_repeated_request_by_the_talker_is_granted": {
+      "newly_missed": [],
+      "score": 80.4,
+      "coverage": 97.3,
+      "noticed_by": [
+        "coverage"
+      ]
+    },
+    "test_second_user_waits": {
+      "newly_missed": [],
+      "score": 80.4,
+      "coverage": 100.0,
+      "noticed_by": []
+    },
+    "test_repeated_request_keeps_one_place_in_the_queue": {
+      "newly_missed": [],
+      "score": 80.4,
+      "coverage": 97.3,
+      "noticed_by": [
+        "coverage"
+      ]
+    },
+    "test_full_queue_denies": {
+      "newly_missed": [
+        "M17"
+      ],
+      "score": 78.3,
+      "coverage": 97.3,
+      "noticed_by": [
+        "coverage",
+        "ratchet",
+        "list"
+      ]
+    },
+    "test_release_passes_the_floor_to_the_first_in_line": {
+      "newly_missed": [
+        "M28"
+      ],
+      "score": 78.3,
+      "coverage": 100.0,
+      "noticed_by": [
+        "ratchet",
+        "list"
+      ]
+    },
+    "test_release_with_an_empty_queue_frees_the_floor": {
+      "newly_missed": [
+        "M32"
+      ],
+      "score": 78.3,
+      "coverage": 97.3,
+      "noticed_by": [
+        "coverage",
+        "ratchet",
+        "list"
+      ]
+    },
+    "test_release_by_a_waiting_user_leaves_the_queue": {
+      "newly_missed": [
+        "M22",
+        "M25",
+        "M26",
+        "M45",
+        "M46"
+      ],
+      "score": 69.6,
+      "coverage": 96.0,
+      "noticed_by": [
+        "coverage",
+        "threshold",
+        "ratchet",
+        "list"
+      ]
+    },
+    "test_higher_priority_interrupts": {
+      "newly_missed": [
+        "M15"
+      ],
+      "score": 78.3,
+      "coverage": 94.7,
+      "noticed_by": [
+        "coverage",
+        "ratchet",
+        "list"
+      ]
+    },
+    "test_higher_priority_waits_at_the_front": {
+      "newly_missed": [
+        "M19",
+        "M20"
+      ],
+      "score": 76.1,
+      "coverage": 100.0,
+      "noticed_by": [
+        "ratchet",
+        "list"
+      ]
+    },
+    "test_talk_time_runs_out": {
+      "newly_missed": [
+        "M29",
+        "M36",
+        "M37",
+        "M38",
+        "M39",
+        "M43"
+      ],
+      "score": 67.4,
+      "coverage": 97.3,
+      "noticed_by": [
+        "coverage",
+        "threshold",
+        "ratchet",
+        "list"
+      ]
+    },
+    "test_remaining_time": {
+      "newly_missed": [
+        "M33"
+      ],
+      "score": 78.3,
+      "coverage": 97.3,
+      "noticed_by": [
+        "coverage",
+        "ratchet",
+        "list"
+      ]
+    }
+  },
+  "pairs": {
+    "test_default_talk_time": {
+      "catches_survivors": [
+        "M02"
+      ]
+    },
+    "test_default_queue_holds_two": {
+      "catches_survivors": [
+        "M03"
+      ]
+    },
+    "test_default_priority_is_the_lowest": {
+      "catches_survivors": [
+        "M08"
+      ]
+    },
+    "test_request_after_time_ran_out": {
+      "catches_survivors": [
+        "M09"
+      ]
+    },
+    "test_interrupting_user_gives_up_the_place_in_line": {
+      "catches_survivors": [
+        "M14"
+      ]
+    },
+    "test_release_after_time_ran_out": {
+      "catches_survivors": [
+        "M21"
+      ]
+    },
+    "test_remaining_after_time_ran_out": {
+      "catches_survivors": [
+        "M30"
+      ]
+    },
+    "test_remaining_counts_from_the_grant": {
+      "catches_survivors": [
+        "M34"
+      ]
+    }
+  },
+  "all_pairs": {
+    "pairs": 96,
+    "with_a_loss": 60,
+    "loss_noticed_by_coverage": 38,
+    "loss_noticed_by_ratchet": 24,
+    "loss_noticed_by_coverage_or_ratchet": 50,
+    "loss_noticed_by_list": 60,
+    "loss_noticed_by_threshold": 14
+  },
+  "lossy_removals": 8,
+  "survivors_with_both_files": [
+    "M01"
+  ]
+}

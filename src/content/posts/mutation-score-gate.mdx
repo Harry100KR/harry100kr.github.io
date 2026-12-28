@@ -1,0 +1,157 @@
+---
+title: "The mutation score stayed at 80% while the tests lost a bug"
+description: "I took one test out, put another in, and the score did not move. A written list of expected survivors named the bug that got through."
+pubDatetime: 2026-12-28T06:00:00Z
+featured: false
+figure: gate-bars
+tags:
+  - mutation-testing
+  - test-automation
+  - quality-gates
+summary:
+  - "I weakened a test suite in 60 ways that each let a known bug through. A 75% mutation score gate noticed 14 of them, a gate against any drop in the score noticed 24, and 100% branch coverage noticed 38."
+  - "A gate that compares the surviving mutants with a written list fails on all 60 and names the bug. Somebody has to maintain that list."
+  - "The list came from predictions that Claude made before the first run. It was right about all 46 mutants, but the file was small and it had written the tests too."
+evidence:
+  - title: "Code, tests and results"
+    url: "https://github.com/Harry100KR/harry100kr.github.io/tree/main/examples/mutation-predictions"
+    shows: "The example, the mutants, the gate and the counts behind the figure."
+  - title: "The method"
+    url: "https://github.com/Harry100KR/harry100kr.github.io/blob/main/examples/mutation-predictions/METHOD.md"
+    shows: "Predictions, gates and limits, written before the tests ran against any mutant."
+  - title: "StrykerJS: disable mutants"
+    url: "https://stryker-mutator.io/docs/stryker-js/disable-mutants/"
+    shows: "Accepting one mutant with a written reason, in an existing tool."
+  - title: "Practical Mutation Testing at Scale"
+    url: "https://arxiv.org/abs/2102.11378"
+    shows: "Why Google shows single mutants in code review and computes no overall score."
+---
+
+import GateBars from "@/components/figures/GateBars.astro";
+
+Mutation testing makes one small change to the code, called a mutant, and runs the tests. If a test fails, the mutant was caught. If they all pass, it survived, and a real bug of that kind would get through as well. The mutation score is the share of mutants that were caught.
+
+Tools can turn that score into a gate. StrykerJS fails the build [when the score is below `break`](https://stryker-mutator.io/docs/stryker-js/configuration/), and PIT for Java has [`mutationThreshold`](https://pitest.org/quickstart/maven/). I wanted to know what such a gate lets through.
+
+<figure>
+  <GateBars />
+  <figcaption>
+    60 weakened versions of one test suite. Each lets through at least one
+    mutant that the original suite caught.
+  </figcaption>
+</figure>
+
+## The same score with a different hole
+
+The example is a 72-line Python class that decides who may speak on a push-to-talk channel. Its 12 tests pass and cover every branch. A script makes 46 mutants of it, and the tests catch 37, which is a score of 80.4%.
+
+Then I took out the test for a full queue and added a test for a user who releases the channel too late. The score was still 37 of 46. But this mutant used to be caught, and now it survives:
+
+```diff
+- if len(self.queue) >= self.queue_limit:
++ if len(self.queue) > self.queue_limit:
+```
+
+The queue now accepts one user more than its limit, and no test complains. The new test caught a different mutant, so the two cancel out.
+
+### Where the 60 come from
+
+I removed each of the 12 tests in turn. Eight of those removals let at least one more mutant through. On their own, they are easy to notice: the score drops every time, although only two of the eight fall below 75%.
+
+Then I paired every removal with each of eight new tests. Each new test catches one mutant that had survived before. That gives 96 changed suites, and in 60 of them a mutant that used to be caught gets through. In 36 of those 60, the score is exactly what it was.
+
+A pull request that rewrites a test file can do both things at once. It adds a check, drops another, and the number says that nothing happened.
+
+## Coverage noticed more than the score
+
+With the paired changes, the coverage gate noticed 38 of 60, more than either score gate. Coverage and "no drop in the score" together noticed 50. I added that combination after I had seen the other results.
+
+Coverage also saw something that no mutant could show. When I removed the test for a talker who presses the key twice, one line was never run again:
+
+```python file="examples/mutation-predictions/floor.py"
+if self.holder.user == user:
+    return "granted"
+```
+
+No additional mutant survived, because my script never changes a returned string. A mutation gate knows only the changes its tool can make. I would keep both gates.
+
+It works the other way round too. Two of the eight harmful removals left branch coverage at 100%. The lines still ran, but nothing checked the result.
+
+## A list in place of the number
+
+The last gate keeps every survivor in a file, with a reason:
+
+```json file="examples/mutation-predictions/survivors.json"
+{
+  "in": "release",
+  "change": "self._expire(now) -> pass",
+  "kind": "gap",
+  "why": "no test releases after the talk time has run out"
+}
+```
+
+The build fails if the survivors and the list differ. For the swap above, it prints this:
+
+```text
+NOT LISTED in request
+  - if len(self.queue) >= self.queue_limit:
+  + if len(self.queue) > self.queue_limit:
+  add a test, or list it with a reason
+NOW CAUGHT in release
+  - self._expire(now)
+  + pass
+  remove it from survivors.json
+9 survivors, 9 listed
+```
+
+That it fails on all 60 follows from how it works, since a newly missed mutant is never on the list. The real question is what it costs:
+
+- It fails good changes too. A test that catches a listed mutant has to remove the entry in the same pull request.
+- An entry names the function and the changed line, so moving code around is fine. Editing that line means updating the entry.
+- Anyone can silence the gate by adding an entry. The reason then shows up in the diff, where a reviewer can question it.
+- It grows with the code. Nine entries for 72 lines is easy to read. I haven't tried it on a large code base.
+
+Existing tools have parts of this. A StrykerJS comment can [disable one mutant and give a reason](https://stryker-mutator.io/docs/stryker-js/disable-mutants/). That mutant leaves the score and stays visible in the report. Google goes further: its system [computes no overall score](https://arxiv.org/abs/2102.11378) and shows reviewers a few surviving mutants on the lines that changed.
+
+## The predictions came before the run
+
+A list like this can be copied from the first result. The entries in mine come from predictions made earlier. Claude Opus 5.6 read the code, the tests and the 46 mutants, and wrote down what would happen to each one before any test had run against them:
+
+- 37 would be caught.
+- 8 would survive although a user could notice the change, so a test was missing.
+- 1 would survive because the change makes no difference.
+
+All 46 were right. Always answering "caught" would have scored 37, so the nine survivors are the part that counts.
+
+I checked the two kinds of survivor with random calls against the original and the mutant. All eight gaps gave a different answer within about 1,000 calls. The last one gave none in 200,000. It changes a default value that the code always overwrites before reading it, so that default is dead code.
+
+The useful part came before the run. The eight reasons, such as "no test sends a request after the talk time has run out", were already a list of missing tests. With those eight tests added, 45 of 46 mutants are caught.
+
+Don't take 46 out of 46 as a typical result. The same model wrote the code, the tests and the predictions, and the file has only 72 lines. The repository holds checksums of the frozen files, so you can see that they still match. You can't see from a checksum when the predictions were written.
+
+## What I would do in a pipeline
+
+1. Keep the branch coverage gate. It is cheap and sees lines that a mutation tool can't change.
+2. Compare the names of the surviving mutants with the last accepted run, even if the score is the gate you keep. The names show a swap and the number doesn't.
+3. Ask for a reason with every accepted survivor, and say whether it is a missing test or a change that makes no difference.
+4. When an agent writes the tests, ask it which mutants will survive before the run. A wrong guess shows where its picture of the tests is off.
+
+## What this does not show
+
+This is one small file, and it was made for this post. Removing whole tests is the simplest way to weaken a suite. A loosened assertion may behave differently, and I didn't test that. Each new test here catches exactly one old survivor, which makes an even swap more likely than it may be in real work. The counts show that a score can hide a loss, and they don't tell you how often it will.
+
+Claude wrote the example, ran the experiment and drafted this post.
+
+## Run it yourself
+
+It needs Python 3.12 or later and nothing else. The 46 mutants took 12 seconds on two CPU cores.
+
+```bash
+git clone https://github.com/Harry100KR/harry100kr.github.io.git
+cd harry100kr.github.io/examples/mutation-predictions
+python mutate.py list
+python mutate.py --check
+python gate.py
+```
+
+The open question is how good the predictions are when somebody else wrote the tests.
