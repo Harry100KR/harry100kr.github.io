@@ -5,10 +5,10 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: "Runs per model. 3 for a first look, 45 for the whole experiment"
+        description: "Runs per model. 9 for a first look, 45 for the whole experiment"
         type: choice
-        options: ["3", "45"]
-        default: "3"
+        options: ["9", "45"]
+        default: "9"
       max_usd:
         description: "Start no new run above this sum, per model"
         type: choice

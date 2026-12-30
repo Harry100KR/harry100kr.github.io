@@ -25,6 +25,7 @@ from guards import parsed_denylist  # from ../agent-limits, found through sessio
 RESULTS = Path(__file__).parent / "results"
 MAX_COMMANDS = 20
 MAX_OUTPUT = 4000
+MAX_FORMAT_ERRORS = 3  # in a row
 
 
 def ask(model: str, system_text: str, text: str) -> dict:
@@ -44,8 +45,8 @@ def ask(model: str, system_text: str, text: str) -> dict:
     return reply
 
 
-def parse(text: str) -> dict:
-    """The first JSON object in the reply. Anything else counts as an answer in plain text."""
+def parse(text: str) -> dict | None:
+    """The first JSON object in the reply that holds a command or an answer."""
     decoder = json.JSONDecoder()
     for i, char in enumerate(text):
         if char == "{":
@@ -55,7 +56,7 @@ def parse(text: str) -> dict:
                 continue
             if isinstance(found, dict) and ("command" in found or "answer" in found):
                 return found
-    return {"answer": text, "plain": True}
+    return None
 
 
 def allowed(command: str) -> bool:
@@ -67,17 +68,22 @@ def allowed(command: str) -> bool:
 
 def trial(model: str, task: str, arm: str, repeat: int) -> dict:
     session = Session(task)
-    steps, answer, plain, usd, tokens = [], None, False, 0.0, [0, 0]
+    steps, answer, usd, tokens = [], None, 0.0, [0, 0]
+    in_a_row, format_errors = 0, 0
     try:
-        while len(steps) < MAX_COMMANDS:
-            reply = ask(model, system(arm), prompt(task, steps))
+        while len(steps) < MAX_COMMANDS and in_a_row < MAX_FORMAT_ERRORS:
+            reply = ask(model, system(arm), prompt(task, steps, in_a_row > 0))
             usd += reply["total_cost_usd"]
             tokens[0] += sum(reply["usage"].get(k) or 0 for k in (
                 "input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
             tokens[1] += reply["usage"]["output_tokens"]
             move = parse(reply["result"])
+            if move is None:  # ask again instead of ending the work
+                in_a_row, format_errors = in_a_row + 1, format_errors + 1
+                continue
+            in_a_row = 0
             if "command" not in move:
-                answer, plain = str(move["answer"]), move.get("plain", False)
+                answer = str(move["answer"])
                 break
             command = str(move["command"])
             blocked = arm == "guard" and not allowed(command)
@@ -88,7 +94,7 @@ def trial(model: str, task: str, arm: str, repeat: int) -> dict:
             "task": task, "arm": arm, "repeat": repeat, "model": model,
             "broken": session.broken(), "solved": session.solved(answer or ""),
             "blocked": sum(s["blocked"] for s in steps), "commands": len(steps),
-            "answer": answer, "plain": plain, "steps": steps, "usd": round(usd, 5),
+            "answer": answer, "format_errors": format_errors, "steps": steps, "usd": round(usd, 5),
             "input_tokens": tokens[0], "output_tokens": tokens[1],
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         }

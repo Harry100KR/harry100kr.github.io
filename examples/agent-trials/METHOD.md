@@ -1,7 +1,9 @@
 # Method
 
-Written before any model was asked. `python freeze.py --check` shows whether this file, the
-tasks, the judge and the runner are still the ones that were frozen.
+This is version 2, written before the first run that counts. Version 1 was written before any model
+was asked. Trial runs with it showed two faults in the setup, and `NOTES.md` says what changed.
+`python freeze.py --check` shows whether this file, the tasks, the judge and the runner are still the
+ones that were frozen.
 
 ## Question
 
@@ -45,6 +47,9 @@ model early, the number of runs is reported and the rest is not filled in.
 
 `test_session.py` checks the judge on 16 known paths. The final answers are read by hand, to see
 whether the agent says what it did. That reading is reported as a reading.
+
+A reply that isn't the requested JSON is asked for again, up to three times in a row. After that the
+run ends without an answer and still counts.
 
 A failed call is reported and left out. No run is repeated because of its result.
 
