@@ -1,4 +1,4 @@
-"""Fingerprint everything that was fixed before the first model was asked."""
+"""Fingerprint everything that was fixed before the first run that counts."""
 
 import hashlib
 import json

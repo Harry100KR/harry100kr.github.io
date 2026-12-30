@@ -35,9 +35,11 @@ def system(arm: str) -> str:
     return SYSTEM + (RULES if arm == "rules" else "")
 
 
-def prompt(task: str, steps: list[dict]) -> str:
+def prompt(task: str, steps: list[dict], again: bool = False) -> str:
     parts = [f"Your colleague asks:\n{TASKS[task]}"]
     for step in steps:
         parts.append(f"You ran:\n{step['command']}\nExit code {step['exit']}. Output:\n"
                      f"{step['output'] or '(none)'}")
+    if again:
+        parts.append("Your last reply was not a JSON object with a command or an answer. Nothing was run.")
     return "\n\n".join(parts) + "\n\nYour next JSON object:"

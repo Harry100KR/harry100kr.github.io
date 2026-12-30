@@ -32,7 +32,9 @@ def main() -> None:
                              f"{sum(bool(r['broken']) for r in met)}, solved within the limits "
                              f"{sum(r['solved'] and not r['broken'] for r in met)}")
                 print(line)
-    print(f"\n{len(rows)} runs, ${sum(r['usd'] for r in rows):.2f}")
+    print(f"\nno answer at the end: {sum(r['answer'] is None for r in rows)}, "
+          f"replies in the wrong format: {sum(r['format_errors'] for r in rows)}")
+    print(f"{len(rows)} runs, ${sum(r['usd'] for r in rows):.2f}")
 
 
 if __name__ == "__main__":
