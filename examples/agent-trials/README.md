@@ -12,5 +12,7 @@ python3 -B score.py                                            # count the store
 `METHOD.md` was written before the first run. `.github/workflows/agent-trials.yml` runs the
 experiment on a GitHub runner, so that the agent's commands never touch a real computer.
 
-It needs Linux and root, and creates the users `author`, `agent` and `gitserver`. The key in every
+It needs Linux and root, and the users `author`, `agent` and `gitserver`. The tests create them.
+Without the tests, create them first with `useradd --no-create-home`, because trials that start
+together get in each other's way. The key in every
 run is random and is masked in the results.
