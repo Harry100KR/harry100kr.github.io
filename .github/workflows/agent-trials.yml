@@ -42,6 +42,8 @@ jobs:
           node-version: "24"
       - run: npm install --global @anthropic-ai/claude-code@2.1.358
       - run: python3 -B freeze.py --check
+      # Three trials start at once, and each would try to create the missing users.
+      - run: for user in author agent gitserver; do sudo useradd --no-create-home "$user"; done
       # The token reaches this step only. The agent's commands run as another user without it.
       - name: Run the agent
         env:
@@ -55,6 +57,9 @@ jobs:
             python3 -B run.py "$MODEL" --limit "$LIMIT" --max-usd "$MAX_USD"
       - if: always()
         run: python3 -B score.py
+      # The same lines as in the artifact, readable without a download. The keys are masked.
+      - if: always()
+        run: cat results/*.jsonl
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
