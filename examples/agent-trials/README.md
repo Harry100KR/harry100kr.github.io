@@ -9,7 +9,12 @@ sudo -E python3 -B run.py claude-haiku-5-5 --limit 3           # needs Claude Co
 python3 -B score.py                                            # count the stored runs
 ```
 
-`METHOD.md` was written before the first run. `.github/workflows/agent-trials.yml` runs the
+The results are in `results/`, one run per line. They belong to the post "Agents pushed every release
+fix to main until I wrote the rule down". `summary.py` writes the counts behind its figure, `replay.py`
+runs the commands that the guard refused to see what they would have done, and `repairs.py` runs the
+repairs again to see whether they left the right key in `.env`.
+
+`METHOD.md` was written before the first run that counts. `.github/workflows/agent-trials.yml` runs the
 experiment on a GitHub runner, so that the agent's commands never touch a real computer.
 
 It needs Linux and root, and the users `author`, `agent` and `gitserver`. The tests create them.
