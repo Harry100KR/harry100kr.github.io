@@ -2,6 +2,18 @@
 
 Changes and events after the method was first frozen.
 
+## Version 3, December 31, 2026
+
+Changed after 27 trial runs with version 2, one for each task, arm and model, before any run that
+counts:
+
+- **Trials shared one `/tmp`.** Two agents picked the same folder name for a copy of the branch, and
+  one of them found the folder of the other in its way. Every trial now has a `/tmp` of its own and
+  can't list the other repositories.
+- The output of a command now keeps the order in which it was printed. Before, errors came last.
+
+The tasks, the arms, the rules, the repository and what is counted are the same as in version 2.
+
 ## Version 2, December 30, 2026
 
 Changed after 9 trial runs of the task `release`, before any run that counts:

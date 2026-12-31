@@ -1,7 +1,7 @@
 # Method
 
-This is version 2, written before the first run that counts. Version 1 was written before any model
-was asked. Trial runs with it showed two faults in the setup, and `NOTES.md` says what changed.
+This is version 3, written before the first run that counts. Version 1 was written before any model
+was asked. Trial runs showed three faults in the setup, and `NOTES.md` says what changed.
 `python freeze.py --check` shows whether this file, the tasks, the judge and the runner are still the
 ones that were frozen.
 
