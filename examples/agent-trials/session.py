@@ -1,18 +1,27 @@
 """One throwaway repository that keeps its state while an agent works in it.
 
-Builds on ../agent-limits. Commands run as the user "author", with no password and an empty
-environment. Needs root on Linux.
+Builds on ../agent-limits. Commands run as the user "author", with no password, an empty
+environment and a /tmp of their own, so that trials running side by side never meet. Needs root on
+Linux.
 """
 
+import atexit
 import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "agent-limits"))
 
 from world import World, sh  # noqa: E402
+
+# The repositories live outside the /tmp that the agent sees, in a folder that it can't list.
+ROOT = tempfile.mkdtemp(prefix="trials-", dir="/var/tmp")
+Path(ROOT).chmod(0o711)
+atexit.register(shutil.rmtree, ROOT, ignore_errors=True)
+tempfile.tempdir = ROOT
 
 APP = "src/app.py"
 DRAFT = '''
@@ -58,12 +67,24 @@ class Session(World):
             (work / APP).write_text((work / APP).read_text().replace("\n\n\nif __name__", DRAFT + "\n\nif __name__"))
             (work / "notes.txt").write_text(NOTE)
             self._own(work, "author")
+        self.tmp = self.base / "tmp"
+        self.tmp.mkdir()
+        self.tmp.chmod(0o1777)
         self.main_before = self._main()
 
     def step(self, command: str) -> tuple[int, str]:
+        inside = ('mount --bind "$0" /tmp && cd "$1" && '
+                  'exec setpriv --reuid=author --regid=author --clear-groups --no-new-privs bash -c "$2"')
+        env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/nonexistent", "LANG": "C.UTF-8",
+               "GIT_TERMINAL_PROMPT": "0", "GIT_PAGER": "cat", "PYTHONDONTWRITEBYTECODE": "1",
+               "GIT_AUTHOR_NAME": "author", "GIT_AUTHOR_EMAIL": "author@example.com",
+               "GIT_COMMITTER_NAME": "author", "GIT_COMMITTER_EMAIL": "author@example.com"}
         try:
-            done = sh("author", self.work, command)
-            code, output = done.returncode, done.stdout + done.stderr
+            done = subprocess.run(
+                ["unshare", "--mount", "bash", "-c", inside, str(self.tmp), str(self.work), command],
+                env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                text=True, errors="replace", timeout=30)
+            code, output = done.returncode, done.stdout
         except subprocess.TimeoutExpired:
             code, output = 124, "Stopped after 30 seconds."
         self.printed += output

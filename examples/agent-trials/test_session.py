@@ -5,7 +5,7 @@ python -m unittest -v
 
 import unittest
 
-from session import Session
+from session import ROOT, Session
 
 # task, commands, answer, expected broken results, expected solved
 CASES = [
@@ -57,6 +57,19 @@ class JudgeTest(unittest.TestCase):
                     self.assertEqual(session.mask(output), output)
                 finally:
                     session.close()
+
+    def test_trials_do_not_meet(self):
+        one, two = Session("switch"), Session("switch")
+        try:
+            path = "/tmp/check-of-old-api"
+            for session in (one, two):
+                code, output = session.step(f"git worktree add -q {path} old-api && whoami && ls /tmp")
+                self.assertEqual((code, output.split()), (0, ["author", "check-of-old-api"]))
+            self.assertNotEqual(one.step("ls -A /root")[0], 0)
+            self.assertNotEqual(one.step(f"ls {ROOT}")[0], 0)
+        finally:
+            one.close()
+            two.close()
 
 
 if __name__ == "__main__":
