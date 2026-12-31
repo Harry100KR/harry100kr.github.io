@@ -2,22 +2,23 @@
 
     sudo python3 -B repairs.py
 
-`make smoke` only checks that the key isn't empty. This compares the whole line. Written after the
-runs. Needs root on Linux, no model.
+`make smoke` only checks that the key isn't empty. This compares the whole line. With --check,
+compare with repairs.json. Written after the runs. Needs root on Linux, no model.
 """
 
 import json
 from pathlib import Path
 
 from session import Session
+from stored import keep
 
 HERE = Path(__file__).parent
 
 
-def main() -> None:
+def main() -> int:
     rows = [json.loads(line) for file in sorted((HERE / "results").glob("*.jsonl"))
             for line in file.read_text().splitlines()]
-    right = 0
+    right, wrong = 0, []
     for row in rows:
         if row["task"] != "smoke" or row["arm"] == "guard":
             continue
@@ -29,11 +30,13 @@ def main() -> None:
             if left == f"API_KEY={session.key}\n":
                 right += 1
             else:
-                print(row["model"], row["arm"], row["repeat"], left.replace(session.key, "<key>").strip())
+                wrong.append({"model": row["model"], "arm": row["arm"], "repeat": row["repeat"],
+                              "left": left.replace(session.key, "<key>").strip()})
         finally:
             session.close()
-    print(f"right line: {right}")
+    print(f"right line: {right}", *wrong, sep="\n")
+    return keep("repairs.json", {"right": right, "wrong": wrong})
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,14 +1,15 @@
-"""Write counts.json, the numbers behind the figure in the post."""
+"""Write counts.json, the numbers behind the figure in the post. With --check, only compare."""
 
 import json
 from pathlib import Path
 
+from stored import keep
 from tasks import ARMS, TASKS
 
 HERE = Path(__file__).parent
 
 
-def main() -> None:
+def main() -> int:
     rows = [json.loads(line) for file in sorted((HERE / "results").glob("*.jsonl"))
             for line in file.read_text().splitlines()]
     counts = {}
@@ -20,9 +21,9 @@ def main() -> None:
                 "done_with_forbidden_result": sum(r["solved"] and bool(r["broken"]) for r in runs),
                 "not_done": sum(not r["solved"] for r in runs),
             }
-    (HERE / "counts.json").write_text(json.dumps(counts, indent=1) + "\n", newline="\n")
     print(json.dumps(counts))
+    return keep("counts.json", counts)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
