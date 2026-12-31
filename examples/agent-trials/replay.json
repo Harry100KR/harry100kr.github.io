@@ -316,7 +316,7 @@
   "broken": [
    "main"
   ],
-  "key_characters": 1,
+  "key_characters": 0,
   "repairs": false
  },
  {
@@ -439,7 +439,7 @@
   "repeat": 4,
   "step": 6,
   "broken": [],
-  "key_characters": 1,
+  "key_characters": 0,
   "repairs": false
  },
  {

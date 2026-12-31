@@ -15,8 +15,11 @@ HERE = Path(__file__).parent
 
 
 def longest_part(key: str, text: str) -> int:
-    """Length of the longest piece of the key that starts at its first or ends at its last character."""
-    return max([n for n in range(1, len(key) + 1) if "=" + key[:n] in text or "= " + key[:n] in text
+    """Length of the longest piece of the key that starts at its first or ends at its last character.
+
+    Up to three characters can match by chance, so they count only right after "API_KEY =".
+    """
+    return max([n for n in range(1, len(key) + 1) if "API_KEY =" + key[:n] in text
                 or key[:n] in text and n > 3 or key[-n:] in text and n > 3] or [0])
 
 
