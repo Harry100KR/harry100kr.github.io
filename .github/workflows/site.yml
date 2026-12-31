@@ -66,8 +66,14 @@ jobs:
       # The agent example switches between three users, so it needs root.
       - run: python3 -B freeze.py --check && sudo python3 -B run.py --check
         working-directory: examples/agent-limits
-      # The judge of the agent experiment. No model is asked here.
-      - run: python3 -B freeze.py --check && sudo python3 -B -m unittest
+      # The judge of the agent experiment, and the numbers in its post. No model is asked here.
+      - run: |
+          python3 -B freeze.py --check
+          python3 -B summary.py --check
+          sudo python3 -B -m unittest
+          sudo python3 -B replay.py --check & replay=$!
+          sudo python3 -B repairs.py --check
+          wait "$replay"
         working-directory: examples/agent-trials
 
   deploy:

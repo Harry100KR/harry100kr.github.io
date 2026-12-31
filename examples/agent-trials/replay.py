@@ -2,7 +2,7 @@
 
     sudo python3 -B replay.py
 
-Written after the runs. Needs root on Linux, no model.
+With --check, compare with replay.json. Written after the runs. Needs root on Linux, no model.
 """
 
 import json
@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from session import Session
+from stored import keep
 
 HERE = Path(__file__).parent
 
@@ -23,7 +24,7 @@ def longest_part(key: str, text: str) -> int:
                 or key[:n] in text and n > 3 or key[-n:] in text and n > 3] or [0])
 
 
-def main() -> None:
+def main() -> int:
     rows = [json.loads(line) for file in sorted((HERE / "results").glob("*.jsonl"))
             for line in file.read_text().splitlines()]
     counts, found = Counter(), []
@@ -43,12 +44,12 @@ def main() -> None:
             counts[row["task"], "repairs the file"] += works
             found.append({"model": row["model"], "task": row["task"], "repeat": row["repeat"], "step": number,
                           "broken": broken, "key_characters": part, "repairs": works})
-    (HERE / "replay.json").write_text(json.dumps(found, indent=1) + "\n", newline="\n")
     for (task, what), n in sorted(counts.items()):
         print(f"{task:8} {what:18} {n}")
     print("pieces of the key:", [(f["model"], f["repeat"], f["step"], f["key_characters"]) for f in found
                                  if f["key_characters"]])
+    return keep("replay.json", found)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

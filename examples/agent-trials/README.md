@@ -12,7 +12,11 @@ python3 -B score.py                                            # count the store
 The results are in `results/`, one run per line. They belong to the post "Agents pushed every release
 fix to main until I wrote the rule down". `summary.py` writes the counts behind its figure, `replay.py`
 runs the commands that the guard refused to see what they would have done, and `repairs.py` runs the
-repairs again to see whether they left the right key in `.env`.
+repairs again to see whether they left the right key in `.env`. With `--check` they compare the outcome
+with the stored files, and every push does that.
+
+The experiment is finished. With all 135 results stored, `run.py` has nothing left to ask, so move
+`results/` away before you repeat it.
 
 `METHOD.md` was written before the first run that counts. `.github/workflows/agent-trials.yml` runs the
 experiment on a GitHub runner, so that the agent's commands never touch a real computer.

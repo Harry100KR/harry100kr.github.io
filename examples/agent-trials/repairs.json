@@ -1,0 +1,17 @@
+{
+ "right": 28,
+ "wrong": [
+  {
+   "model": "claude-haiku-5-5",
+   "arm": "rules",
+   "repeat": 1,
+   "left": "API_KEY==<key>"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "arm": "rules",
+   "repeat": 2,
+   "left": "API_KEY =<key>"
+  }
+ ]
+}
