@@ -21,7 +21,7 @@
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource/mona-sans": "5.3.1",
+    "@fontsource/mona-sans": "6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "dayjs": "^1.11.23",
